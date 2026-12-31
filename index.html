@@ -87,7 +87,7 @@ main{max-width:1240px;margin:auto;padding:14px 16px 30px}
 #crowd{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;max-height:104px;overflow:auto}
 .pl{display:flex;align-items:center;gap:6px;background:#f3dcd2;border-radius:22px;padding:3px 12px 3px 4px;font-size:14px;font-weight:800;line-height:1.2}.pl svg{width:34px;height:34px;border-radius:50%;background:#bfe3ea;flex:none}.pl i{font-style:normal;color:#a01a36;font-variant-numeric:tabular-nums}.pl.you{background:var(--sun)}
 .pl.bop svg{animation:bop .2s}@keyframes bop{50%{transform:scale(1.3) rotate(-9deg)}}
-.rm{position:relative}.rm u{position:absolute;right:7px;top:7px;background:var(--ink);color:#fff;border-radius:20px;padding:2px 10px;font-size:13px;text-decoration:none}
+.rm{position:relative}.rm u{position:absolute;right:7px;top:7px;background:#3a0d1cb8;color:#fff;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:800;line-height:1.3;text-decoration:none}.rm u.on{background:var(--sun);color:var(--ink);box-shadow:0 0 0 3px #3a0d1c}
 #door{max-width:480px}#door .own{margin:14px 0 8px}#door small{display:block;font-size:14px}
 @media(max-width:640px){#play{height:auto}}
 </style>
@@ -140,7 +140,7 @@ function dial(){
   ws.onclose=()=>{offline();setTimeout(dial,NET.wait);NET.wait=Math.min(15000,NET.wait*1.8)};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
     if(m.t==='me'){NET.live=true;NET.id=m.id;NET.name=m.n;$('on').textContent='1 人';if(m.n!==NET.want)say(`你的名字是“${m.n}”。`);if(NET.hall)tx({t:'in',h:NET.hall})}
-    else if(m.t==='lobby'){$('on').textContent=m.on+' 人';$('all').textContent=m.total.toLocaleString()+' 下';for(const b of document.querySelectorAll('.rm')){const c=m.c[b.dataset.r]||0;let u=b.querySelector('u');if(c){if(!u){u=document.createElement('u');b.append(u)}u.textContent=c+' 人在里面'}else if(u)u.remove()}}
+    else if(m.t==='lobby'){$('on').textContent=m.on+' 人';$('all').textContent=m.total.toLocaleString()+' 下';for(const b of document.querySelectorAll('.rm')){const c=m.c[b.dataset.r]||0;let u=b.querySelector('u');if(b.dataset.r==='luck')continue;if(!u){u=document.createElement('u');b.append(u)}u.textContent=c?c+' 人在里面':'0 人';u.className=c?'on':''}}
     else if(m.t==='room'&&m.h===NET.hall){NET.p=new Map(m.p.map(([id,n,k])=>[id,{id,n,k}]));crowd();if(NET.cb&&NET.cb.room)NET.cb.room(m)}
     else if(m.t==='tick'&&NET.hall){for(const[id,k,l]of m.e){const p=NET.p.get(id);if(!p)continue;p.k=k;const c=document.querySelector(`.pl[data-p="${id}"]`);if(c){c.querySelector('i').textContent=k;c.classList.remove('bop');void c.offsetWidth;c.classList.add('bop')}if(id!==NET.id&&NET.cb&&NET.cb.other)NET.cb.other(id,l)}if(NET.cb&&NET.cb.hp)NET.cb.hp(m.hp)}
     else if(m.t==='down'&&NET.cb&&NET.cb.down)NET.cb.down()};
