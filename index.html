@@ -2,8 +2,10 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<script>try{const l=localStorage.getItem('qs-lang');if(l==='en'||(!l&&!(navigator.languages||[navigator.language]).some(x=>/^zh/i.test(x))))location.replace('/en')}catch(e){}</script>
+<script>try{const L=navigator.languages||[navigator.language];const l=localStorage.getItem('qs-lang')||(L.some(x=>/^zh/i.test(x))?'zh':/^(ms|id)/i.test(L[0])?'ms':'en');if(l==='en'||l==='ms')location.replace('/'+l)}catch(e){}</script>
+<link rel="alternate" hreflang="zh-Hans" href="/">
 <link rel="alternate" hreflang="en" href="/en">
+<link rel="alternate" hreflang="ms" href="/ms">
 <title>QS 发泄馆</title>
 <meta name="description" content="QS 专用发泄馆，免费，多人一起骂 VO、骂顾问、骂 Client。只能发泄，不能聊天。">
 <meta property="og:title" content="QS 发泄馆">
@@ -40,7 +42,7 @@ main{max-width:1240px;margin:auto;padding:14px 16px 30px}
 .rm span{padding:7px 11px 9px;line-height:1.3}.rm small{display:block;font-weight:500;font-size:13.5px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header h1{width:100%}.bar{width:100px}}
-.lang{display:flex;gap:4px;background:#0003;border-radius:10px;padding:3px}.lang a{color:inherit;text-decoration:none;font-weight:800;font-size:14px;padding:9px 12px;border-radius:8px;min-height:38px}.lang a[aria-current]{background:var(--sun);color:var(--ink)}.lang a:focus-visible{outline:3px solid #1c6a73}#door .lang{background:#f3dcd2;width:max-content;margin:12px 0}#door .lang a{font-size:16px;padding:9px 18px}
+.lang{display:flex;gap:4px;background:#0003;border-radius:10px;padding:3px}.lang a{color:inherit;text-decoration:none;font-weight:800;font-size:14px;padding:9px 10px;border-radius:8px;min-height:38px}.lang a[aria-current]{background:var(--sun);color:var(--ink)}.lang a:focus-visible{outline:3px solid #1c6a73}#door .lang{background:#f3dcd2;width:max-content;margin:12px 0}#door .lang a{font-size:16px;padding:9px 14px}
 </style>
 <header>
   <h1>QS 发泄馆</h1>
@@ -49,7 +51,7 @@ main{max-width:1240px;margin:auto;padding:14px 16px 30px}
   <div>大家一共发泄<b id="all">0 下</b></div>
   <div>你骂了<b id="yn">0 句</b></div>
   <div>你动手<b id="hn">0 下</b></div>
-  <nav class="lang" aria-label="Language"><a href="/" data-l="zh" lang="zh-Hans" aria-current=true>中文</a><a href="/en" data-l="en" lang="en">English</a></nav>
+  <nav class="lang" aria-label="Language"><a href="/" data-l="zh" lang="zh-Hans" aria-current=true>中文</a><a href="/en" data-l="en" lang="en">English</a><a href="/ms" data-l="ms" lang="ms">Melayu</a></nav>
   <button id="nm">改名</button>
   <button id="mute">声音：开</button>
 </header>
@@ -390,7 +392,7 @@ addEventListener('keyup',e=>{if(G&&G.keyup&&e.key===' ')G.keyup()});
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'声音：关':'声音：开';try{localStorage.setItem('qs-faxie-mute',muted?'1':'0')}catch(e){}};
 function boot(s){let o=s&&s.g;try{muted=localStorage.getItem('qs-faxie-mute')==='1';if(!o)o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(o&&typeof o.yell==='number')Object.assign(g,o);if(muted)$('mute').textContent='声音：关';stat();requestAnimationFrame(loop)}
 function door(){
-  $('card').innerHTML='<div id="door"><h2>先写名字，再进来骂</h2><p>大家会在馆里看到你的名字和你骂了几下。这里不能聊天，只能发泄。</p><nav class="lang" aria-label="Language"><a href="/" data-l="zh" lang="zh-Hans" aria-current=true>中文</a><a href="/en" data-l="en" lang="en">English</a></nav><form class="own" id="nf"><input id="nick" maxlength="10" autocomplete="off" placeholder="例如：累累的QS" aria-label="你的名字"><button>进馆</button></form><small>最多 10 个字。建议用花名，不要写真名、公司名或电话。</small></div>';
+  $('card').innerHTML='<div id="door"><h2>先写名字，再进来骂</h2><p>大家会在馆里看到你的名字和你骂了几下。这里不能聊天，只能发泄。</p><nav class="lang" aria-label="Language"><a href="/" data-l="zh" lang="zh-Hans" aria-current=true>中文</a><a href="/en" data-l="en" lang="en">English</a><a href="/ms" data-l="ms" lang="ms">Melayu</a></nav><form class="own" id="nf"><input id="nick" maxlength="10" autocomplete="off" placeholder="例如：累累的QS" aria-label="你的名字"><button>进馆</button></form><small>最多 10 个字。建议用花名，不要写真名、公司名或电话。</small></div>';
   $('nick').value=NET.want;$('veil').hidden=false;$('nick').focus();
   $('nf').onsubmit=e=>{e.preventDefault();const first=!NET.ws;NET.want=$('nick').value.trim()||'匿名QS'+Math.floor(100+Math.random()*900);try{localStorage.setItem('qs-nick',NET.want)}catch(_){}
     $('veil').hidden=true;$('card').innerHTML='';say(`${NET.want}，欢迎光临。选一间进去，一直点就好。`);first?dial():tx({t:'hi',n:NET.want})};
