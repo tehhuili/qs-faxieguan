@@ -3,7 +3,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
 
-const SCOLD = ['vo', 'cons', 'client', 'sub', 'team', 'boss'];
+const SCOLD = ['vo', 'cons', 'client', 'sub', 'team', 'boss', 'qs'];
 const HALLS = [...SCOLD, 'smash', 'gym', 'desk', 'arch', 'ccm', 'con', 'eng', 'talk', 'run', 'bar', 'zen'];
 const ROOM_MAX = 30, CONN_MAX = 600, IP_MAX = 40, HITS_PER_SEC = 12, LINES = 13;
 const BLOCK = ['fuck', 'shit', 'bitch', 'cunt', 'nigg', 'puki', 'babi', 'lancau', 'sohai', 'pukimak', '傻逼', '操你', '妈的', '他妈', '仆街', '婊', '强奸', '习近平'];
@@ -22,7 +22,7 @@ const server = http.createServer((req, res) => {
 const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 256 });
 
 const people = new Map(), rooms = new Map(), ips = new Map();
-let nextId = 1, total = 0, lobbyDirty = true;
+let nextId = 1, total = 0, team = { q: 0, c: 0 }, lobbyDirty = true;
 
 function cleanName(v) {
   let s = String(v || '').normalize('NFKC').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim();
@@ -34,7 +34,7 @@ function cleanName(v) {
 }
 const send = (p, m) => { if (p.ws.readyState === 1 && p.ws.bufferedAmount < 65536) p.ws.send(JSON.stringify(m)); };
 const cast = (r, m) => { const s = JSON.stringify(m); for (const p of r.p) if (p.ws.readyState === 1 && p.ws.bufferedAmount < 65536) p.ws.send(s); };
-const list = r => [...r.p].map(p => [p.id, p.name, p.n]);
+const list = r => [...r.p].map(p => [p.id, p.name, p.n, p.r]);
 const need = r => Math.round(42 * (1 + .7 * (r.p.size - 1)));   // 人越多，对方气势越厚
 
 function join(p, hall) {
@@ -54,7 +54,7 @@ wss.on('connection', (ws, req) => {
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim();
   if (people.size >= CONN_MAX || (ips.get(ip) || 0) >= IP_MAX) return ws.close(1013, 'full');
   ips.set(ip, (ips.get(ip) || 0) + 1);
-  const p = { ws, id: nextId++, name: '', n: 0, room: null, bank: HITS_PER_SEC, at: Date.now(), msgs: 0, alive: true };
+  const p = { ws, id: nextId++, name: '', r: 'q', n: 0, room: null, bank: HITS_PER_SEC, at: Date.now(), msgs: 0, alive: true };
   people.set(p.id, p);
   ws.on('pong', () => p.alive = true);
   ws.on('error', () => {});
@@ -64,7 +64,7 @@ wss.on('connection', (ws, req) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     if (m.t === 'hi') {
-      const named = p.name; p.name = cleanName(m.n); send(p, { t: 'me', id: p.id, n: p.name });
+      const named = p.name; p.r = m.r === 'c' ? 'c' : 'q'; p.name = cleanName(m.n); send(p, { t: 'me', id: p.id, n: p.name });
       if (!named) send(p, lobby()); lobbyDirty = true; if (p.room) p.room.dirty = true;
     }
     else if (!p.name) return;
@@ -73,7 +73,7 @@ wss.on('connection', (ws, req) => {
     else if (m.t === 'hit' && p.room) {
       const now = Date.now(); p.bank = Math.min(HITS_PER_SEC * 2, p.bank + (now - p.at) / 1000 * HITS_PER_SEC); p.at = now;
       const k = Math.min(Math.floor(p.bank), Math.max(0, Math.floor(+m.k) || 0)); if (!k) return;
-      p.bank -= k; p.n += k; total += k;
+      p.bank -= k; p.n += k; total += k; team[p.r] += k;
       const r = p.room, l = Number.isInteger(m.l) && m.l >= 0 && m.l < LINES ? m.l : -1, o = r.ev.get(p.id);
       r.ev.set(p.id, [p.id, p.n, l]);
       if (SCOLD.includes(r.hall) && now > r.rest) { r.hp -= k / need(r); if (r.hp <= 0) { r.hp = 0; r.down = true; } }
@@ -81,7 +81,7 @@ wss.on('connection', (ws, req) => {
   });
 });
 
-function lobby() { const c = {}; let on = 0; for (const r of rooms.values()) c[r.hall] = (c[r.hall] || 0) + r.p.size; for (const p of people.values()) if (p.name) on++; return { t: 'lobby', on, c, total }; }
+function lobby() { const c = {}; let on = 0; for (const r of rooms.values()) c[r.hall] = (c[r.hall] || 0) + r.p.size; for (const p of people.values()) if (p.name) on++; return { t: 'lobby', on, c, total, tq: team.q, tc: team.c }; }
 setInterval(() => {
   const now = Date.now();
   for (const r of rooms.values()) {

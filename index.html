@@ -33,17 +33,26 @@ header h1{font-size:30px;margin-right:auto;color:var(--sun)}
 header div{font-size:13px;line-height:1.25}header b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 .bar{display:block;height:14px;border-radius:7px;background:#0004;overflow:hidden;width:92px;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#ff5a3d);width:100%;transition:width .2s}
 header button{background:#a82a4a;color:#fff;min-height:44px;font-size:14px}
+body{background:linear-gradient(#ee4350,#b8213f 55%,#5e0f2a) fixed}#city{position:fixed;left:0;right:0;bottom:0;width:100%;height:42vh;z-index:-1;opacity:.55}
 main{max-width:1240px;margin:auto;padding:14px 16px 30px}
 #say{background:var(--paper);border-radius:12px;padding:9px 16px;margin-bottom:6px}
 .sec{color:#fff;font-size:25px;margin:16px 2px 9px}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .rm{padding:0;border-radius:12px;overflow:hidden;background:var(--paper);text-align:left;display:flex;flex-direction:column;box-shadow:0 5px 0 #8f1730}
-.rm:hover .pic{filter:brightness(1.07)}.rm .pic{display:block;width:100%;height:clamp(96px,14vh,140px)}
+.rm{transition:transform .15s}.rm:hover{transform:translateY(-5px) rotate(-.6deg)}.rm:hover .pic{filter:brightness(1.07)}.rm .pic{display:block;width:100%;height:clamp(96px,14vh,140px)}
 .rm span{padding:7px 11px 9px;line-height:1.3}.rm small{display:block;font-weight:500;font-size:13.5px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header h1{width:100%}.bar{width:100px}}
 .lang{display:flex;gap:4px;background:#0003;border-radius:10px;padding:3px}.lang a{color:inherit;text-decoration:none;font-weight:800;font-size:14px;padding:9px 10px;border-radius:8px;min-height:38px}.lang a[aria-current]{background:var(--sun);color:var(--ink)}.lang a:focus-visible{outline:3px solid #1c6a73}#door .lang{background:#f3dcd2;width:max-content;margin:12px 0}#door .lang a{font-size:16px;padding:9px 14px}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gs"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a0010" stop-opacity=".32"/></linearGradient>
+<radialGradient id="gf" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a1010" stop-opacity=".3"/></radialGradient>
+<linearGradient id="g-vo" x2="0" y2="1"><stop offset="0" stop-color="#ff7d52"/><stop offset="1" stop-color="#ffdf9e"/></linearGradient>
+<linearGradient id="g-sky" x2="0" y2="1"><stop offset="0" stop-color="#6cc0ea"/><stop offset="1" stop-color="#e9f7dc"/></linearGradient>
+<linearGradient id="g-nt" x2="0" y2="1"><stop offset="0" stop-color="#1b2158"/><stop offset="1" stop-color="#a3538c"/></linearGradient>
+</defs></svg>
+<svg id="city" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 <header>
   <h1>QS 发泄馆</h1>
   <div>火气<span class="bar"><i id="heat"></i></span></div>
@@ -55,14 +64,14 @@ main{max-width:1240px;margin:auto;padding:14px 16px 30px}
   <button id="nm">改名</button>
   <button id="mute">声音：开</button>
 </header>
-<main><p id="say" aria-live="polite">欢迎光临。今天想骂谁？随便点一间，进去一直点就好。</p><div id="halls"></div></main>
+<main><p id="say" aria-live="polite">欢迎光临。今天想骂谁？随便点一间，进去一直点就好。</p><div id="duel"><span id="d1"></span><b><span id="dq">0</span><small>QS 队</small></b><div id="dbar"><i></i></div><b><span id="dc">0</span><small>顾问队</small></b><span id="d2"></span></div><div id="halls"></div></main>
 <style>
 #veil{position:fixed;inset:0;background:#3a0d1cd9;display:grid;place-items:center;padding:10px;z-index:9}
 #card{background:var(--paper);border-radius:18px;width:min(900px,100%);max-height:100%;overflow:auto;padding:16px 20px 20px;outline:0}
 #card h2{font-size:clamp(25px,5vw,36px)}#card p{margin:6px 0 10px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top button{flex:none}
 #play{height:min(480px,62vh);border-radius:12px;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#play>svg{width:100%;height:100%;display:block}
+#play::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:12px;box-shadow:inset 0 0 90px #2a001850,inset 0 0 0 4px #3a0d1c}#play>svg{width:100%;height:100%;display:block}
 #play button.full{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:12px;transform:none;padding:0;touch-action:none}
 .own{display:flex;gap:8px;margin-bottom:10px}.own input{flex:1;background:#f6e3da}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chips button{min-height:44px;font-size:15px;background:#f3dcd2}.chips button[aria-pressed=true]{background:var(--sun)}
@@ -90,8 +99,14 @@ main{max-width:1240px;margin:auto;padding:14px 16px 30px}
 .pl{display:flex;align-items:center;gap:6px;background:#f3dcd2;border-radius:22px;padding:3px 12px 3px 4px;font-size:14px;font-weight:800;line-height:1.2}.pl svg{width:34px;height:34px;border-radius:50%;background:#bfe3ea;flex:none}.pl i{font-style:normal;color:#a01a36;font-variant-numeric:tabular-nums}.pl.you{background:var(--sun)}
 .pl.bop svg{animation:bop .2s}@keyframes bop{50%{transform:scale(1.3) rotate(-9deg)}}
 .rm{position:relative}.rm u{position:absolute;right:7px;top:7px;background:#3a0d1cb8;color:#fff;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:800;line-height:1.3;text-decoration:none}.rm u.on{background:var(--sun);color:var(--ink);box-shadow:0 0 0 3px #3a0d1c}
-#door{max-width:480px}#door .own{margin:14px 0 8px}#door small{display:block;font-size:14px}
+#door{max-width:480px;margin:auto}#door .own{margin:14px 0 8px}#door small{display:block;font-size:14px}
 @media(max-width:640px){#play{height:auto}}
+.open{animation:blk 4.2s infinite;transform-origin:60px 45px}@keyframes blk{0%,95%,100%{transform:none}97%{transform:scaleY(.12)}}
+#duel{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:4px 10px;align-items:center;background:#3a0d1c;color:#fff;border-radius:12px;padding:8px 14px;font-weight:800;margin-bottom:4px}
+#duel svg{width:46px;height:46px;border-radius:50%;background:#bfe3ea;display:block}#duel b{font-size:20px;font-variant-numeric:tabular-nums;line-height:1.1}#duel small{display:block;font-size:13px;font-weight:500}#duel>:nth-child(4){text-align:right}
+#dbar{height:20px;border-radius:10px;background:#f2b632;overflow:hidden;border:3px solid #fff}#dbar i{display:block;height:100%;width:50%;background:#3f8be0;border-right:3px solid #fff;transition:width .5s}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.role button{background:#f3dcd2;border:4px solid transparent;padding:8px;text-align:center;line-height:1.25}.role button svg{display:block;height:104px;width:100%}.role button[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}.role small{display:block;font-weight:500;font-size:13.5px}
+.pl em{font-style:normal;font-size:12px;border-radius:9px;padding:1px 7px;background:#3f8be0;color:#fff}.pl em.c{background:#3a0d1c}
 </style>
 <div id="veil" hidden><section id="card" role="dialog" aria-label="发泄馆" tabindex="-1"></section></div>
 <script>
@@ -99,15 +114,23 @@ main{max-width:1240px;margin:auto;padding:14px 16px 30px}
 const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 const rm=n=>(n<0?'-':'')+'RM '+Math.round(Math.abs(n)).toLocaleString('en-MY'),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),scale=()=>1,KEY='qs-faxie-1';
 /* ===== 人物 ===== */
-function head(s){
-  const hr={short:'<path d="M39 42q-3-26 21-26t21 26q-4-3-5-11-16 5-30 0-3 7-7 11z"/>',bob:'<path d="M36 62q-6-46 24-46t24 46q-6 3-8-1 2-20-5-29-14 7-24 2-5 10-3 27-3 4-8 1z"/>',bald:'<path d="M39 46q-4-10 1-16 3 6 2 15zM81 46q4-10-1-16-3 6-2 15z"/><path d="M50 21q10-5 20 0" stroke="currentColor" fill="none"/>',bun:'<circle cx="60" cy="12" r="9"/><path d="M39 44q-3-28 21-28t21 28q-5-6-8-14-14 0-23-2-5 10-11 16z"/>',slick:'<path d="M39 40q-1-26 24-25 20 1 18 25-4-4-5-9-12-9-31-3-4 6-6 12z"/>',curl:'<g><circle cx="42" cy="32" r="9"/><circle cx="48" cy="21" r="10"/><circle cx="60" cy="16" r="10"/><circle cx="72" cy="21" r="10"/><circle cx="78" cy="32" r="9"/><circle cx="39" cy="44" r="7"/><circle cx="81" cy="44" r="7"/></g>',hat:'<path d="M37 33q0-22 23-22t23 22z"/><rect x="32" y="31" width="56" height="6" rx="3"/>'}[s.h];
-  return `<g class="head"><rect x="53" y="58" width="14" height="14" fill="${s.sk}"/><ellipse cx="60" cy="43" rx="21" ry="22" fill="${s.sk}"/><path d="M73 26q11 9 6 25-4 11-14 13 9-18 8-38z" fill="#0000001a"/><g fill="${s.hc}" color="${s.hc}">${hr}</g><g class="open"><circle cx="52" cy="45" r="2.7"/><circle cx="69" cy="45" r="2.7"/><path d="M54 55q6 5 12 0" fill="none" stroke="#3a0f26" stroke-width="2.5" stroke-linecap="round"/></g><g class="shut" fill="none" stroke="#3a0f26" stroke-width="2.5" stroke-linecap="round"><path d="M48 46q4 3 8 0M65 46q4 3 8 0"/><circle cx="61" cy="56" r="3" fill="#3a0f26"/></g>${s.gl?'<g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="52" cy="45" r="7"/><circle cx="69" cy="45" r="7"/><path d="M59 45h3"/></g>':''}</g>`;
+const OL='stroke="#3a0f26" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+function head(s,mood){
+  const hr={short:'<path d="M38 43q-4-28 22-28t22 28q-4-3-6-12-6 4-13 2l-4-5q-6 6-14 5-2 6-7 10z"/>',bob:'<path d="M35 63q-7-48 25-48t25 48q-7 4-9-1 2-20-5-29-14 7-24 2-5 10-3 27-3 5-9 1z"/>',bald:'<path d="M38 47q-5-11 1-18 4 7 2 17zM82 47q5-11-1-18-4 7-2 17z"/><path d="M48 21q12-6 24 1M50 25q10-4 19 1" stroke="currentColor" fill="none"/>',bun:'<circle cx="60" cy="11" r="9.5"/><path d="M38 45q-3-30 22-30t22 30q-5-6-8-15-14 0-23-2-5 10-13 17z"/>',slick:'<path d="M38 41q-2-28 25-27 21 1 19 27-4-4-5-10-12-9-31-3-4 6-8 13z"/><path d="M46 27q14-7 30 1" stroke="#fff5" fill="none"/>',curl:'<g><circle cx="42" cy="32" r="9"/><circle cx="48" cy="21" r="10"/><circle cx="60" cy="16" r="10"/><circle cx="72" cy="21" r="10"/><circle cx="78" cy="32" r="9"/><circle cx="39" cy="44" r="7"/><circle cx="81" cy="44" r="7"/></g>',hat:'<path d="M36 34q0-24 24-24t24 24z"/><path d="M55 11h10v22H55z" fill="#0000001f" stroke="none"/><rect x="30" y="31" width="60" height="7" rx="3.5"/>'}[s.h];
+  const mouth=mood==='mad'?'<path d="M50 53q12-7 23 1 1 12-11 12-11 0-12-13z" fill="#7d1230"/><path d="M53 54q9-4 17 0l-1 3H54z" fill="#fff" stroke="none"/><path d="M56 63q6-4 11 0-5 3-11 0z" fill="#ff7a86" stroke="none"/>':mood==='sad'?'<path d="M53 60q7-7 14 0" fill="none"/>':'<path d="M53 55q7 7 14 0" fill="none"/>';
+  const brow=mood==='mad'?'M45 34l12 6M76 34l-12 6':mood==='sad'?'M46 39l9-4M75 39l-9-4':'M47 36q4-3 9-1M65 35q5-2 9 1';
+  const eye=(x)=>`<ellipse cx="${x}" cy="45" rx="5.4" ry="${mood==='mad'?4.6:5.8}" fill="#fff" stroke="#3a0f26" stroke-width="1.4"/><circle cx="${x+(mood?0:.8)}" cy="${mood==='sad'?46.5:45.4}" r="3" fill="#2a0d1a"/><circle cx="${x+1.6}" cy="43.6" r="1.1" fill="#fff"/>`;
+  return `<g class="head"><g ${OL}><rect x="53" y="58" width="14" height="15" fill="${s.sk}"/><circle cx="39" cy="46" r="4.6" fill="${s.sk}"/><circle cx="81" cy="46" r="4.6" fill="${s.sk}"/><ellipse cx="60" cy="43" rx="21" ry="22" fill="${s.sk}"/></g><path d="M53 64q7 5 14 0v4q-7 4-14 0z" fill="#0000002b"/><ellipse cx="60" cy="43" rx="20" ry="21" fill="url(#gf)"/><g fill="#ff5f5f" opacity="${mood==='mad'?.55:.28}"><ellipse cx="45.5" cy="53" rx="4.6" ry="3"/><ellipse cx="74.5" cy="53" rx="4.6" ry="3"/></g><path d="M60 47q3 4-1 5" ${OL} fill="none" stroke-width="1.7"/><g fill="${s.hc}" color="${s.hc}" ${OL}>${hr}</g>${/bald|slick/.test(s.h)?'':'<path d="M45 25q4-6 12-7" stroke="#fff" stroke-opacity=".38" stroke-width="3.2" fill="none" stroke-linecap="round"/>'}<g class="open">${eye(52)}${eye(69)}</g><path d="${brow}" stroke="#2a0d1a" stroke-width="${mood==='mad'?3.6:2.6}" fill="none" stroke-linecap="round"/><g class="open2" ${OL}>${mouth}</g><g class="shut" fill="none" stroke="#3a0f26" stroke-width="2.5" stroke-linecap="round"><path d="M48 46q4 3 8 0M65 46q4 3 8 0"/></g>${s.gl?'<g fill="#ffffff2e" stroke="#2a0d1a" stroke-width="2.3"><circle cx="52" cy="45" r="8.2"/><circle cx="69" cy="45" r="8.2"/><path d="M43.8 44l-5-2M77.2 44l4-2"/></g>':''}</g>`;
 }
-const DESK='<ellipse cx="60" cy="140" rx="58" ry="5" fill="#0003"/><path d="M8 104h7v36H8zM105 104h7v36h-7z" fill="#7a3f1d"/><rect x="3" y="94" width="114" height="12" rx="3" fill="#e09a52"/><rect x="3" y="102" width="114" height="5" rx="2" fill="#a9652b"/>';
-function body(s){
-  return `<svg viewBox="0 0 120 146" aria-hidden="true"><rect x="32" y="56" width="56" height="60" rx="12" fill="#3a0f26"/><path d="M28 104q0-36 32-36t32 36z" fill="${s.sh}"/><path d="M76 72q16 8 16 32H78z" fill="#0002"/>${s.h==='hat'?'<path d="M42 72l6 30h7l-6-33zM78 72l-6 30h-7l6-33z" fill="#ffe27a"/>':'<path d="M52 69l8 11 8-11z" fill="#fff"/>'}${head(s)}${DESK}<rect x="70" y="62" width="40" height="28" rx="3" fill="#3b3f52"/><rect x="86" y="88" width="8" height="7" fill="#3b3f52"/><path d="M12 88h26v6H12zM15 82h26v6H15z" fill="#fff"/><g class="arm"><rect x="42" y="88" width="13" height="8" rx="4" fill="${s.sk}"/><rect x="59" y="88" width="13" height="8" rx="4" fill="${s.sk}"/></g></svg>`;
-}
-const portrait=s=>`<svg viewBox="24 2 72 88" aria-hidden="true"><path d="M26 92q0-24 34-24t34 24z" fill="${s.sh}"/>${head(s).replace('class="shut"','display="none"')}</svg>`;
+// 衣服：以脖子为中心，全身和半身共用
+const cloth=s=>({vest:'<path d="M-22 -60L-15 0h9L-9 -70zM22 -60L15 0H6L9 -70z" fill="#ffe27a"/><path d="M-30 -24q30 8 60 0v9q-30 8-60 0z" fill="#e9eef0"/><path d="M0-68V0" stroke="#0003" stroke-width="2"/>',
+ suit:'<path d="M-10 -71L0 -34L10 -71z" fill="#fff"/><path d="M-3.5 -66h7l3 23-6.5 9-6.5-9z" fill="#c22f3f"/><path d="M-12 -71L-20 -52L0 -28L20 -52L12 -71L0 -34z" fill="#0000002e"/><circle cy="-18" r="2.4" fill="#ffe27a"/><circle cy="-7" r="2.4" fill="#ffe27a"/><path d="M12 -44h10l-2 7h-8z" fill="#fff"/>',
+ turtle:'<path d="M-10 -78h20v11q-10 5-20 0z" fill="#0006"/><path d="M-15 -71q15 13 30 0l3 11q-18 12-36 0z" fill="#d42a48"/><path d="M5 -58l9 24-10 3-6-25z" fill="#b01f3b"/>',
+ shirt:'<path d="M-13 -72L0 -58L13 -72L17 -62L5 -52L0 -58L-5 -52L-17 -62z" fill="#fff" stroke="#0003"/><path d="M-3.5 -57h7l3 28-6.5 9-6.5-9z" fill="#2f6fc0"/><path d="M10 -44h12v13H10z" fill="#0000001c"/><path d="M13 -50v12M17 -51v12" stroke="#d42a48" stroke-width="2.6"/><path d="M-21 -40h11v15h-11z" fill="#fff" stroke="#0004"/><path d="M-18.5 -37h6v5h-6z" fill="#2b9a7e"/>',
+ tee:'<path d="M-10 -72q10 11 20 0" fill="none" stroke="#fff8" stroke-width="4"/><circle cx="0" cy="-38" r="9" fill="#ffffff55"/><path d="M-4 -38l3 4 6-8" stroke="#fff" stroke-width="3" fill="none"/>'}[s.k||'tee']);
+const TOR='M-31 0q-5-70 31-73 36 3 31 73-31 7-62 0z';
+const bust=s=>`<path d="M25 94q-1-26 35-27 36 1 35 27z" fill="${s.sh}" ${OL}/><g transform="translate(60 140)">${cloth(s)}</g><path d="M25 94q-1-26 35-27 36 1 35 27z" fill="url(#gs)"/>`;
+const pt=(s,mood,a='')=>`<svg ${a} viewBox="24 0 72 90" aria-hidden="true">${bust(s)}${head(s,mood).replace('class="shut"','display="none"')}</svg>`;
 
 
 const WHO={
@@ -118,8 +141,6 @@ const WHO={
  con:{n:'Main Con',sk:'#c98a55',sh:'#ff7a2f',h:'hat',hc:'#ffd447'},
  boss:{n:'老板',sk:'#e8b080',sh:'#5a2b4a',h:'bald',hc:'#8b857e'}
 };
-const at=(s,x,y,w)=>body(s).replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*1.217}" `);
-const who=(k,t)=>`<div class="who">${portrait(WHO[k])}<p>${t}</p></div>`;
 
 /* ===== 声音 ===== */
 let ac,muted=false;
@@ -127,23 +148,25 @@ function tone(f,d=.14,v=.09,type='triangle',a=0,to=f){if(muted)return;try{ac=ac|
 const yes=()=>{tone(784,.1);tone(1175,.22,.09,'triangle',.07)},no=()=>tone(200,.22,.09,'square',0,120),thud=()=>tone(150,.16,.3,'sine',0,45);
 
 const bgx=(c,f,s)=>`<svg class="pic" viewBox="0 0 200 116" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="-300" y="-60" width="800" height="260" fill="${c}"/><rect x="-300" y="98" width="800" height="60" fill="${f}"/>${s}</svg>`;
-Object.assign(WHO,{sub:{n:'Subcon',sk:'#d99a66',sh:'#5f8f3a',h:'short',hc:'#23170f'},me:{n:'M&E',sk:'#a9683c',sh:'#7a3fa0',h:'slick',hc:'#1b1210'},t1:{n:'同事',sk:'#efb682',sh:'#3f8be0',h:'short',hc:'#23170f'},t2:{n:'同事',sk:'#f3c79b',sh:'#e2608f',h:'bob',hc:'#3b1c12'},t3:{n:'同事',sk:'#d99a66',sh:'#2b9a7e',h:'curl',hc:'#4a2a1a'}});
+for(const[k,v]of Object.entries({qs:'shirt',arch:'turtle',client:'suit',eng:'vest',con:'vest',boss:'suit'}))WHO[k].k=v;
+Object.assign(WHO,{sub:{n:'Subcon',k:'vest',sk:'#d99a66',sh:'#5f8f3a',h:'short',hc:'#23170f'},me:{n:'M&E',k:'shirt',sk:'#a9683c',sh:'#7a3fa0',h:'slick',hc:'#1b1210'},qs2:{n:'QS',sk:'#d99a66',sh:'#dfeaf4',h:'slick',hc:'#23170f',gl:1,k:'shirt'},t1:{n:'同事',sk:'#efb682',sh:'#3f8be0',h:'short',hc:'#23170f'},t2:{n:'同事',sk:'#f3c79b',sh:'#e2608f',h:'bob',hc:'#3b1c12'},t3:{n:'同事',sk:'#d99a66',sh:'#2b9a7e',h:'curl',hc:'#4a2a1a'}});
 
 /* ===== 联机：只传名字、馆名、次数、预设台词的编号，没有聊天 ===== */
-const NET={ws:null,live:false,id:0,name:'',hall:null,q:0,line:-1,p:new Map(),cb:null,wait:1000,want:''};
+const NET={ws:null,live:false,id:0,name:'',hall:null,q:0,line:-1,p:new Map(),cb:null,wait:1000,want:'',role:'q'};
 const tx=m=>{if(NET.ws&&NET.ws.readyState===1)NET.ws.send(JSON.stringify(m))};
 const SHIRT=['#3f8be0','#2b9a7e','#e2608f','#7a3fa0','#ff7a2f','#5f8f3a','#c93a5b','#25405f'],HAIRS=['short','bob','slick','curl','hat','bun'],SKIN=['#efb682','#f3c79b','#d99a66','#b87743','#a9683c'];
-const look=id=>({sk:SKIN[id*7%5],sh:SHIRT[id*5%8],h:HAIRS[id*11%6],hc:id*11%6===4?['#fff','#ffd447'][id%2]:['#23170f','#3b1c12','#1b1210'][id%3],gl:id%3===0});
-const mini=s=>`<svg viewBox="26 8 68 74" aria-hidden="true"><path d="M26 92q0-24 34-24t34 24z" fill="${s.sh}"/>${head(s).replace('class="shut"','display="none"')}</svg>`;
+const ROLE={q:{sk:'#f0c096',sh:'#f4f4ee',h:'short',hc:'#1d1512',gl:1,k:'shirt'},c:{sk:'#f3c79b',sh:'#2b2b36',h:'bun',hc:'#3b1c12',gl:1,k:'turtle'}};
+const look=(id,ro)=>ro==='c'?{sk:SKIN[id*7%5],sh:['#2b2b36','#4a2b52','#1f4a52','#5a2b2b'][id%4],h:['bun','slick','bob','curl'][id*3%4],hc:['#23170f','#6b3a1c','#1b1210'][id%3],gl:id%4!==0,k:id%2?'turtle':'suit'}:({k:'shirt',sk:SKIN[id*7%5],sh:SHIRT[id*5%8],h:HAIRS[id*11%6],hc:id*11%6===4?['#fff','#ffd447'][id%2]:['#23170f','#3b1c12','#1b1210'][id%3],gl:id%3===0});
+const mini=s=>pt(s).replace('24 0 72 90','26 6 68 74');
 function dial(){
   if(location.protocol==='file:')return offline();
   let ws;try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws')}catch(e){return offline()}NET.ws=ws;
-  ws.onopen=()=>{NET.wait=1000;tx({t:'hi',n:NET.want})};
+  ws.onopen=()=>{NET.wait=1000;tx({t:'hi',n:NET.want,r:NET.role})};
   ws.onclose=()=>{offline();setTimeout(dial,NET.wait);NET.wait=Math.min(15000,NET.wait*1.8)};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
     if(m.t==='me'){NET.live=true;NET.id=m.id;NET.name=m.n;$('on').textContent='1 人';if(m.n!==NET.want)say(`你的名字是“${m.n}”。`);if(NET.hall)tx({t:'in',h:NET.hall})}
-    else if(m.t==='lobby'){$('on').textContent=m.on+' 人';$('all').textContent=m.total.toLocaleString()+' 下';for(const b of document.querySelectorAll('.rm')){const c=m.c[b.dataset.r]||0;let u=b.querySelector('u');if(b.dataset.r==='luck')continue;if(!u){u=document.createElement('u');b.append(u)}u.textContent=c?c+' 人在里面':'0 人';u.className=c?'on':''}}
-    else if(m.t==='room'&&m.h===NET.hall){NET.p=new Map(m.p.map(([id,n,k])=>[id,{id,n,k}]));crowd();if(NET.cb&&NET.cb.room)NET.cb.room(m)}
+    else if(m.t==='lobby'){$('on').textContent=m.on+' 人';$('all').textContent=m.total.toLocaleString()+' 下';{const a=m.tq||0,b=m.tc||0;$('dq').textContent=a.toLocaleString();$('dc').textContent=b.toLocaleString();$('dbar').firstElementChild.style.width=(a+b?Math.max(8,Math.min(92,a/(a+b)*100)):50)+'%'}for(const b of document.querySelectorAll('.rm')){const c=m.c[b.dataset.r]||0;let u=b.querySelector('u');if(b.dataset.r==='luck')continue;if(!u){u=document.createElement('u');b.append(u)}u.textContent=c?c+' 人在里面':'0 人';u.className=c?'on':''}}
+    else if(m.t==='room'&&m.h===NET.hall){NET.p=new Map(m.p.map(([id,n,k,r])=>[id,{id,n,k,r}]));crowd();if(NET.cb&&NET.cb.room)NET.cb.room(m)}
     else if(m.t==='tick'&&NET.hall){for(const[id,k,l]of m.e){const p=NET.p.get(id);if(!p)continue;p.k=k;const c=document.querySelector(`.pl[data-p="${id}"]`);if(c){c.querySelector('i').textContent=k;c.classList.remove('bop');void c.offsetWidth;c.classList.add('bop')}if(id!==NET.id&&NET.cb&&NET.cb.other)NET.cb.other(id,l)}if(NET.cb&&NET.cb.hp)NET.cb.hp(m.hp)}
     else if(m.t==='down'&&NET.cb&&NET.cb.down)NET.cb.down()};
 }
@@ -151,7 +174,7 @@ function offline(){NET.live=false;NET.p.clear();$('on').textContent='重新连�
 function crowd(){
   const c=$('crowd');if(!c)return;c.textContent='';
   if(!NET.live){c.textContent='还没连上，先自己发泄。连上以后会看到大家。';return}
-  for(const p of[...NET.p.values()].sort((a,b)=>(b.id===NET.id)-(a.id===NET.id)||b.k-a.k)){const d=document.createElement('div');d.className='pl'+(p.id===NET.id?' you':'');d.dataset.p=p.id;d.innerHTML=mini(look(p.id));d.append(p.id===NET.id?p.n+'（你）':p.n);const i=document.createElement('i');i.textContent=p.k;d.append(i);c.append(d)}
+  for(const p of[...NET.p.values()].sort((a,b)=>(b.id===NET.id)-(a.id===NET.id)||b.k-a.k)){const d=document.createElement('div');d.className='pl'+(p.id===NET.id?' you':'');d.dataset.p=p.id;d.innerHTML=mini(p.id===NET.id?ROLE[NET.role]:look(p.id,p.r))+(p.r==='c'?'<em class="c">顾问</em>':'<em>QS</em>');d.append(p.id===NET.id?p.n+'（你）':p.n);const i=document.createElement('i');i.textContent=p.k;d.append(i);c.append(d)}
 }
 function enterHall(h){NET.hall=h;NET.p=new Map();NET.cb=null;tx({t:'in',h});const c=document.createElement('div');c.id='crowd';$('card').append(c);crowd()}
 function leaveHall(){flush();NET.hall=null;NET.cb=null;tx({t:'out'})}
@@ -193,14 +216,27 @@ function mash(o){
   const b=$('hit');b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId)}catch(_){}held=true;rep=.22;go()};b.onpointerup=b.onpointercancel=()=>held=false;
   run(o.sec,()=>o.end(n),d=>{if(held&&(rep-=d)<=0){rep=.13;go()}if(o.tick&&G)o.tick(d)});G.key=e=>{if(e.key===' ')go()};
 }
-const man=(k,x,y,f=1,extra='')=>{const s=WHO[k];return `<g transform="translate(${x} ${y}) scale(${f} 1)"><g class="lg"><path d="M-12 -4l-10 44M12 -4l12 44" stroke="#22343a" stroke-width="15" stroke-linecap="round"/></g><path d="M-30 0q-4-70 30-72 34 2 30 72z" fill="${s.sh}"/>${extra}<g transform="translate(-72 -160) scale(1.2)">${head(s).replace('class="shut"','display="none"')}</g></g>`};
-const big=k=>`<svg x="210" y="150" width="220" height="269" viewBox="24 2 72 88"><path d="M26 92q0-24 34-24t34 24z" fill="${WHO[k].sh}"/>${head(WHO[k]).replace('class="shut"','display="none"')}</svg>`;
+const man=(k,x,y,f=1,extra='',mood)=>{const s=typeof k==='string'?WHO[k]:k,arm=(d)=>`<g transform="scale(${d} 1)"><path d="M25 -58q15 20 9 46" stroke="#3a0f26" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M25 -58q15 20 9 46" stroke="${s.sh}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="33" cy="-7" r="7" fill="${s.sk}" ${OL}/></g>`;
+ return `<g transform="translate(${x} ${y}) scale(${f} 1)"><g class="lg"><path d="M-12 -4l-9 38M12 -4l10 38" stroke="#3a0f26" stroke-width="19" stroke-linecap="round"/><path d="M-12 -4l-9 38M12 -4l10 38" stroke="${s.k==='suit'?s.sh:'#2f4a63'}" stroke-width="14.5" stroke-linecap="round"/><path d="M-33 46q-1-13 12-13 8 1 8 13zM12 46q0-13 9-13 13 0 16 13z" fill="${s.k==='vest'?'#c98a3a':'#22181c'}" ${OL}/></g>${extra?arm(-1):arm(-1)+arm(1)}<path d="${TOR}" fill="${s.sh}" ${OL}/>${cloth(s)}<path d="${TOR}" fill="url(#gs)"/>${extra}<g transform="translate(-72 -160) scale(1.2)">${head(s,mood).replace('class="shut"','display="none"')}</g></g>`};
+const big=k=>pt(WHO[k],'','x="205" y="140" width="230" height="288"');
 const SHEET='<svg viewBox="0 0 100 78"><path d="M2 2h96v74H2z" fill="#fff"/><path d="M6 6h88v66H6z" fill="#1d5bbd"/><path d="M14 14h50v36H14zM40 14v20h24M14 34h14" stroke="#fff" stroke-width="2.4" fill="none"/><text x="66" y="66" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">第#版</text></svg>';
 const PAN='<svg viewBox="0 0 100 100"><path d="M68 62l26 26" stroke="#7a3f1d" stroke-width="13" stroke-linecap="round"/><circle cx="42" cy="42" r="38" fill="#1f2a2e"/><circle cx="42" cy="42" r="29" fill="#3d4d52"/><path d="M22 36q6-14 20-16" stroke="#8fa3a8" stroke-width="5" fill="none" stroke-linecap="round"/><text x="42" y="52" text-anchor="middle" font-size="26" font-weight="800" fill="#ffd447">锅</text></svg>';
 
 
 
 /* ===== 骂人馆 ===== */
+const W0='<rect x="-900" y="-500" width="2440" height="840" fill="',rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const plant=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0q-6-40-34-48 26-8 36 30 0-50 22-66 8 30-14 60 14-24 36-22-8 28-36 48z" fill="#2f9e5f" ${OL}/><path d="M-22 0h48l-7 44h-34z" fill="#c9573f" ${OL}/></g>`;
+const paper=(x,y,n,w=66)=>rep(n,i=>`<rect x="${x+(i*7%5)-2}" y="${y-8-i*8}" width="${w}" height="8" fill="${i%3?'#fff':'#ffe9a8'}" stroke="#3a0f26" stroke-width="1.2"/>`);
+const BGS={
+ vo:W0+'url(#g-vo)"/><circle cx="430" cy="150" r="96" fill="#fff3c455"/><circle cx="430" cy="150" r="66" fill="#fff3c4"/>'+rep(30,i=>`<rect x="${-700+i*70}" y="${262-(i*37%90)}" width="58" height="200" fill="#f0885a"/>`)+`<g stroke="#a4482a" stroke-width="9" fill="none"><path d="M470 330V40M545 330V40M620 330V40M695 330V90M455 110H720M455 185H720M455 260H720M455 44H640"/></g><path d="M470 110l75 75M545 110l-75 75" stroke="#a4482a" stroke-width="4"/><g stroke="#e0a800" stroke-width="7" fill="none"><path d="M-60 330V-10M-36 330V-10M-60 300l24-30-24-30 24-30-24-30 24-30-24-30 24-30-24-30M-170 10H330M-170 28H330"/></g><path d="M270 28v44" stroke="#3a0f26" stroke-width="3"/><rect x="246" y="72" width="48" height="15" fill="#6b7c84" ${OL}/>`+rep(26,i=>`<rect x="${-700+i*88}" y="292" width="86" height="40" fill="${i%2?'#0b6f7c':'#0d8291'}"/><rect x="${-700+i*88}" y="292" width="86" height="6" fill="#ffffff40"/>`),
+ cons:W0+`#d4e2f4"/><rect x="-900" y="262" width="2440" height="70" fill="#b8cbe4"/><g ${OL}><rect x="-60" y="22" width="290" height="190" fill="#fff"/><rect x="-46" y="36" width="262" height="162" fill="url(#g-sky)"/></g>${rep(7,i=>`<rect x="${-44+i*37}" y="${198-50-(i*41%70)}" width="30" height="${50+(i*41%70)}" fill="#7fb0d0"/>`)}<path d="M85 36v162" stroke="#fff" stroke-width="7"/><g ${OL}><rect x="300" y="14" width="330" height="150" fill="#1d5bbd"/></g><g stroke="#fff" stroke-width="3.5" fill="none"><path d="M320 34h200v106H320zM400 34v60h120M320 94h50M460 94v46"/><path d="M400 140a34 34 0 0134-34M545 40h66M545 58h66M545 76h40M545 118h66v22h-66z"/></g><path d="M-900 0H1540" stroke="#c0d2ea" stroke-width="8"/>${plant(675,288)}`,
+ client:W0+`#e9b553"/>${rep(40,i=>`<rect x="${-900+i*62}" y="-500" width="31" height="840" fill="#f0c26a"/>`)}<rect x="-900" y="262" width="2440" height="8" fill="#fff3d0"/><g ${OL}><rect x="330" y="8" width="180" height="116" fill="#ffd447"/><rect x="344" y="22" width="152" height="88" fill="#8fd0ee"/><path d="M344 110l42-52 30 32 20-18 60 38z" fill="#2f9e5f"/><circle cx="466" cy="44" r="12" fill="#fff3c4"/><path d="M340 330V232q0-30 30-30h260q30 0 30 30v98z" fill="#8a2440"/><path d="M322 330v-62q0-20 20-20t20 20v62zM640 330v-62q0-20 20-20t20 20v62z" fill="#a83052"/></g><path d="M500 206v70M370 214h260" stroke="#0003" stroke-width="4"/><path d="M20 330V130" stroke="#5a3a1a" stroke-width="8"/><path d="M-18 132l16-60h44l16 60z" fill="#fff3d0" ${OL}/><circle cx="20" cy="140" r="90" fill="#fff3d02e"/>`,
+ sub:W0+`url(#g-sky)"/>${rep(3,i=>`<path d="M${40+i*250} ${60+i*22}q10-26 38-20 18-24 44-4 30-4 28 24z" fill="#fff"/>`)}<path d="M-900 270Q-300 200 200 262T1540 250V340H-900z" fill="#8fc46a"/><g transform="rotate(-2.5 500 330)">${rep(9,k=>rep(k>6?6:9,i=>`<rect x="${360+i*38-(k%2)*18}" y="${310-k*20}" width="36" height="18" fill="${(i*3+k*5)%4?'#c9573f':'#e0785a'}" stroke="#f3dcc8" stroke-width="2"/>`))}</g><g stroke="#8a97a0" stroke-width="7" fill="none"><path d="M340 330V50M690 330V50M330 130H700M330 220H700"/></g><path d="M330 122H700v10H330zM330 212H700v10H330z" fill="#d9a35a"/><g transform="translate(-20 286)"><path d="M-34 44L-8 0M46 44L16 0" stroke="#3a0f26" stroke-width="7"/><path d="M-44-34L24-56l30 44-26 26-60 0z" fill="#ff7a2f" ${OL}/></g>`,
+ team:W0+`#d8ccf2"/>${rep(12,i=>`<g transform="translate(${-640+i*190} 20)"><rect width="140" height="104" fill="#fff" ${OL}/><rect x="9" y="9" width="122" height="86" fill="url(#g-vo)"/><path d="M70 9v86M9 52h122" stroke="#fff" stroke-width="6"/></g>`)}<circle cx="320" cy="164" r="32" fill="#fff" ${OL}/><path d="M320 164l-17 8M320 164l-6 22" stroke="#3a0f26" stroke-width="5" stroke-linecap="round"/>${rep(9,i=>`<g transform="translate(${-560+i*210} 236)"><rect x="24" y="-44" width="70" height="46" rx="5" fill="#3b3f52" ${OL}/><rect x="31" y="-37" width="56" height="32" fill="${['#8fe0ea','#dff3e4','#ffd9a0'][i%3]}"/><path d="M54 2h10v14H54z" fill="#3b3f52"/><rect x="-10" y="16" width="176" height="14" fill="#c98a4a" ${OL}/><path d="M4 30v66M150 30v66" stroke="#7a4b28" stroke-width="9"/>${paper(112,16,3+i%4,40)}</g>`)}`,
+ boss:W0+`#6b3427"/>${rep(30,i=>`<path d="M${-800+i*82} -400V300" stroke="#0002" stroke-width="5"/>`)}<g ${OL}><rect x="180" y="-14" width="330" height="222" fill="#c98a4a"/><rect x="194" y="0" width="302" height="194" fill="url(#g-nt)"/></g><circle cx="440" cy="46" r="20" fill="#fff3c4"/>${rep(8,i=>`<g><rect x="${198+i*37}" y="${194-60-(i*47%80)}" width="32" height="${60+(i*47%80)}" fill="#161a45"/>${rep(6,q=>`<rect x="${204+i*37+q%2*13}" y="${194-46-(i*47%80)+(q>>1)*18}" width="6" height="8" fill="${(i+q)%3?'#ffd447':'#39407a'}"/>`)}</g>`)}<path d="M345 0v194" stroke="#c98a4a" stroke-width="9"/><g ${OL}><rect x="560" y="96" width="150" height="12" fill="#c98a4a"/><rect x="560" y="186" width="150" height="12" fill="#c98a4a"/><path d="M580 96V72q-12-4-12-22h44q0 18-12 22v24z" fill="#ffd447"/><path d="M640 96V78q-9-3-9-17h34q0 14-9 17v18z" fill="#dfe4ea"/><path d="M572 186v-42h16v42zM590 186v-50h14v50zM606 186v-38h18v38z" fill="#d42a48"/><rect x="640" y="136" width="54" height="50" fill="#fff"/></g><text x="667" y="168" text-anchor="middle" font-size="17" font-weight="800" fill="#3a0f26">No.1</text>${plant(-60,288)}`,
+ qs:W0+`#cfe3d6"/><rect x="-900" y="262" width="2440" height="70" fill="#b2d0bf"/><g ${OL}><rect x="330" y="0" width="330" height="176" fill="#a9652b"/>${rep(2,k=>`<rect x="342" y="${12+k*82}" width="306" height="70" fill="#7a4520"/>`+rep(11,i=>`<rect x="${348+i*27}" y="${22+k*82}" width="24" height="60" fill="${['#d42a48','#3f8be0','#ffd447','#2b9a7e','#fff'][(i*3+k)%5]}"/><rect x="${353+i*27}" y="${32+k*82}" width="14" height="14" fill="#fff"/>`))}</g>${paper(-90,332,20,80)}${paper(0,332,13,74)}${paper(660,332,24,84)}${paper(330,332,9,70)}<g transform="translate(180 40)"><rect width="92" height="124" rx="9" fill="#3b4a4d" ${OL}/><rect x="11" y="11" width="70" height="26" fill="#dff3e4"/><text x="76" y="31" text-anchor="end" font-size="19" font-weight="800" fill="#1d5a3c">8,800</text>${rep(12,i=>`<rect x="${11+i%4*18}" y="${48+(i>>2)*23}" width="14" height="17" rx="3" fill="${i%4===3?'#ff7a3d':'#dfe4ea'}"/>`)}</g>`
+};
 const own={},wid=s=>[...s].reduce((a,c)=>a+(c.charCodeAt(0)<0x2e80?.56:1),0);
 const SC={
  vo:{t:'VO 吵架馆',w:['con'],bg:'#ff9b6a',fl:'#8b4a2f',fx:'clash',
@@ -209,6 +245,9 @@ const SC={
  cons:{t:'骂顾问馆',w:['arch','eng','me'],bg:'#a9c8f0',fl:'#5c6f8a',fx:'blow',
   lines:['图纸到底几时定？！','第 49 版跟谁讲过？','柱子为什么在厕所？！','“详见附件”，附件呢？！','RFI 等到发霉了！','三张图三个尺寸！','“设计意图”不是答案！','改图不用钱啊？！','管子穿过楼梯了！','你们三个有没有讲过话？','规格写“或类似”，类似什么？！','回 email 会痛吗？'],
   back:['“这个是 Engineer 的。”','“这个是 Architect 的。”','“我以为你知道。”','“下一版会改。”','“请发 RFI。”'],win:'三个顾问一起被骂飞了！他们在空中还在互相推。'},
+ qs:{t:'骂 QS 馆',w:['qs2'],bg:'#bfe0cc',fl:'#4f7a66',fx:'bury',
+  lines:['预算又不够？！','你砍了我的大理石！','VE 就是变丑！','我的设计被你砍没了！','图纸没画完就要数量？！','不要再问能不能便宜！','BQ 漏了我的楼梯！','便宜不等于好！','PC Sum 才放这么少？！','每次开会都讲钱！','我的天窗呢？！','你懂不懂美？！'],
+  back:['“合同没有写。”','“请发 Instruction。”','“超出预算了。”','“有没有更便宜的？”','“这个要出 VO。”'],win:'他被纸埋起来了！只剩一只手，还在按计算机。'},
  client:{t:'骂 Client 馆',w:['client'],bg:'#f7cf73',fl:'#a5652f',fx:'shrink',
   lines:['加泳池不是“顺便”！','先还钱！','预算是许愿的吗？！','凌晨两点不要 call 我！','你朋友便宜，找你朋友！','改了二十次了！！','签名啊！拿笔啊！','“很简单”你来做！','要五星，给两星！','下个星期是哪个星期？！','免费的最贵你懂吗？！','屋顶都没有开什么张！'],
   back:['“我只是问问……”','“那……不要泳池了。”','“可以打折吗？”','“你好凶喔。”','“我问我太太。”'],win:'他缩到跟螺丝一样小，自己跑去签名了！'},
@@ -223,11 +262,11 @@ const SC={
   back:['“公司是一个家……”','“年轻人要多学。”','“我们看长远。”','“这个月比较紧。”','“你先做着先。”'],win:'他气到变气球，飘走了，砰！第二天又来上班。'}
 };
 const BIG=['受够了！！！','够！了！没！','啊啊啊啊啊！','气死我了！！','不干了！！！','听到没有！！'];
-const vic=k=>man(k,0,0).replace('M54 55q6 5 12 0','M53 59q7 -7 14 0').replace(/<\/g><\/g>$/,'<g class="tear" display="none"><path d="M50 50q-7 12 0 13 7-1 0-13zM71 50q-7 12 0 13 7-1 0-13z" fill="#4aa3ff"/></g></g></g>');
-const ME=man('qs',0,0,1,'<path d="M8 -46L36 -74" stroke="#dfe4e4" stroke-width="15" stroke-linecap="round"/>').replace('<path d="M54 55q6 5 12 0"','<ellipse cx="62" cy="56" rx="6" ry="6" fill="#7d1230"/><path d="M46 36l10 5M76 36l-10 5"')+'<path d="M30 -94l20-6 34-24v66l-34-22-20-4z" fill="#d42a48"/><path d="M80-126q10 34 0 70" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>';
+const vic=k=>man(k,0,0,1,'','sad').replace(/<\/g><\/g>$/,'<g class="tear" display="none"><path d="M49 51q-8 13 0 14 8-1 0-14zM72 51q-8 13 0 14 8-1 0-14z" fill="#5ab4ff" stroke="#1c5fa8" stroke-width="1.2"/></g></g></g>');
+const ME=s=>man(s,0,0,1,`<path d="M10 -50L38 -76" stroke="#3a0f26" stroke-width="18" stroke-linecap="round"/><path d="M10 -50L38 -76" stroke="${s.sh}" stroke-width="13.5" stroke-linecap="round"/>`,'mad')+`<g ${OL}><path d="M30 -96l22-7 36-26v74l-36-24-22-5z" fill="#d42a48"/><path d="M52 -103l36-26v20L52 -94z" fill="#ff7a86" stroke="none"/><ellipse cx="88" cy="-92" rx="8" ry="37" fill="#fff"/><ellipse cx="89" cy="-92" rx="4" ry="22" fill="#7d1230"/><path d="M40 -83v20h9v-17z" fill="#5a1230"/><circle cx="43" cy="-72" r="8" fill="${s.sk}"/></g>`;
 function scold(id){
   const o=SC[id],m=o.w.length,xs=m>1?[375,470,565]:[490],k0=m>1?1.02:1.45;own[id]=own[id]||[];
-  stage(o.t,'一直点就一直骂，按住也可以。自己写的话只有你看得到。',`<form class="own" id="of"><input id="own" maxlength="24" autocomplete="off" placeholder="自己写一句，例如：我不要加班！" aria-label="自己写要骂的话"><button>骂！</button></form><div id="play" style="background:${o.bg}"><svg style="overflow:visible" viewBox="0 0 640 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="#ffffff2b">${Array.from({length:12},(_,i)=>`<path d="M150 210L${150+900*Math.cos(i*.5236)} ${210+900*Math.sin(i*.5236)}L${150+900*Math.cos(i*.5236+.2)} ${210+900*Math.sin(i*.5236+.2)}z"/>`).join('')}</g><rect x="-900" y="330" width="2440" height="90" fill="${o.fl}"/>${o.fx==='clash'?'<rect x="238" y="60" width="180" height="50" rx="10" fill="#fffaf0"/><text id="pr" x="328" y="95" text-anchor="middle" font-size="27" font-weight="800" fill="#d42a48"></text>':''}${o.w.map((w,i)=>`<g id="v${i}">${vic(w)}</g>`).join('')}<g id="fg" display="none"><path d="M560 330V190" stroke="#7a3f1d" stroke-width="8"/><path d="M560 190h-86q14 26 0 52h86z" fill="#fff"/><text x="520" y="224" text-anchor="middle" font-size="19" font-weight="800" fill="#3a0d1c">投降</text></g><g id="mg">${ME}</g><g id="gang"></g></svg><div id="hp">他的气势<span><i></i></span></div><div id="bk">${o.back[0]}</div><button class="full" id="hit" aria-label="骂"></button></div>`);
+  stage(o.t,'一直点就一直骂，按住也可以。自己写的话只有你看得到。',`<form class="own" id="of"><input id="own" maxlength="24" autocomplete="off" placeholder="自己写一句，例如：我不要加班！" aria-label="自己写要骂的话"><button>骂！</button></form><div id="play" style="background:${o.bg}"><svg style="overflow:visible" viewBox="0 0 640 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${BGS[id]}<g id="ry" fill="#ffffff55" opacity="0">${Array.from({length:12},(_,i)=>`<path d="M150 210L${150+900*Math.cos(i*.5236)} ${210+900*Math.sin(i*.5236)}L${150+900*Math.cos(i*.5236+.2)} ${210+900*Math.sin(i*.5236+.2)}z"/>`).join('')}</g><rect x="-900" y="330" width="2440" height="90" fill="${o.fl}"/>${o.fx==='clash'?'<rect x="238" y="60" width="180" height="50" rx="10" fill="#fffaf0"/><text id="pr" x="328" y="95" text-anchor="middle" font-size="27" font-weight="800" fill="#d42a48"></text>':''}${o.w.map((w,i)=>`<g id="v${i}">${vic(w)}</g>`).join('')}<g id="fg" display="none"><path d="M560 330V190" stroke="#7a3f1d" stroke-width="8"/><path d="M560 190h-86q14 26 0 52h86z" fill="#fff"/><text x="520" y="224" text-anchor="middle" font-size="19" font-weight="800" fill="#3a0d1c">投降</text></g><g id="hits" fill="#ffd447" stroke="#3a0f26" stroke-width="4" stroke-linejoin="round">${o.w.map(()=>`<path d="M0-46l11 27 30-13-14 28 28 14-31 5 5 31-25-20-22 24 0-32-32-1 26-19-20-25 30 7z"/>`).join('')}</g><g id="pp"></g><g id="wv" fill="none" stroke="#fff" stroke-linecap="round"><path d="M0-26q16 26 0 52"/><path d="M20-44q27 44 0 88"/><path d="M42-62q38 62 0 124"/></g><g id="mg">${ME(ROLE[NET.role])}</g><g id="gang"></g></svg><div id="hp">他的气势<span><i></i></span></div><div id="bk">${o.back[0]}</div><button class="full" id="hit" aria-label="骂"></button></div>`);
   let hp=100,j=m>1?[0,0,0]:[0],mj=0,f=0,n=0,held=false,rep=0,en=.8,price=Math.round(rnd(80,300))*1000,last='';
   const word=(s,ax,ay,bx,by,c,z)=>{const P=$('play');if(!P)return;const hw=wid(s)*z*.6+14;bx=Math.max(hw,Math.min(P.clientWidth-hw,bx));const e=document.createElement('span');e.className='wd';e.textContent=s;e.style.cssText=`--a:${ax}px;--b:${ay}px;--x:${bx}px;--y:${by}px;--r:${rnd(-14,14)}deg;color:${c};font-size:${z}px`;P.append(e);setTimeout(()=>e.remove(),640)};
   const yell=t=>{if(!G)return;n++;mj=1;const P=$('play'),W=P.clientWidth,H=P.clientHeight,O=own[id];let s=t;if(!s)do s=O.length&&Math.random()<.4?pick(O):pick(o.lines);while(s===last&&o.lines.length>1&&O.length!==1);last=s;vent(1,o.lines.indexOf(s));
@@ -241,19 +280,20 @@ function scold(id){
   const b=$('hit');b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId)}catch(_){}held=true;rep=.24;yell()};b.onpointerup=b.onpointercancel=()=>held=false;
   $('of').onsubmit=e=>{e.preventDefault();const v=$('own').value.trim();if(!v)return;own[id].push(v);$('own').value='';yell(v);tip('收到，这句会一直帮你骂，别人看不到。')};
   const hop={};let gang=[];
-  cbNext={room(m){hp=m.hp*100;gang=m.p.filter(q=>q[0]!==NET.id).slice(0,6);$('gang').innerHTML=gang.map(([id],i)=>`<g id="q${id}">${ME.replace(WHO.qs.sh,look(id).sh)}</g><text x="${34+i*56}" y="395" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" stroke="#3a0d1c" stroke-width="4" paint-order="stroke"></text>`).join('');$('gang').querySelectorAll('text').forEach((e,i)=>e.textContent=gang[i][1])},
+  cbNext={room(m){hp=m.hp*100;gang=m.p.filter(q=>q[0]!==NET.id).slice(0,6);$('gang').innerHTML=gang.map(([id,,,ro],i)=>`<g id="q${id}">${ME(look(id,ro))}</g><text x="${34+i*56}" y="395" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" stroke="#3a0d1c" stroke-width="4" paint-order="stroke"></text>`).join('');$('gang').querySelectorAll('text').forEach((e,i)=>e.textContent=gang[i][1])},
    hp(v){if(!f)hp=v*100},down(){fall()},
    other(id,l){hop[id]=1;if(!f)j[Math.floor(Math.random()*m)]=Math.max(.6,j[0]);const P=$('play');if(!P||l<0||!o.lines[l])return;const W=P.clientWidth,H=P.clientHeight,i=Math.max(0,gang.findIndex(q=>q[0]===id));word(o.lines[l],W*(.1+i*.07),H*.72,W*rnd(.52,.74),H*rnd(.2,.7),['#ffd9a8','#d9f0ff','#e6ffd9','#ffd9ec'][id%4],cl(W/34,13,24))}};
-  const els=o.w.map((_,i)=>$('v'+i)),tears=[...document.querySelectorAll('#play .tear')],hb=document.querySelector('#hp i');
+  const stars=[...$('hits').children];let tt=0,sheets=-1;const els=o.w.map((_,i)=>$('v'+i)),tears=[...document.querySelectorAll('#play .tear')],hb=document.querySelector('#hp i');
   run(0,()=>result(id,'',`${o.t}：你骂了 ${n} 句。${pick(['喉咙有点干，心情很好。','对方表示收到，会“尽快”改进。','外面的人假装没有听到。','保安给你鼓掌。'])}`),d=>{
    if(held&&(rep-=d)<=0){rep=.15;yell()}mj=Math.max(0,mj-d*7);const u=1-hp/100;
    if(f){f+=d/1.9;if(f>=1){f=0;hp=100;price=Math.round(rnd(80,300))*1000;if($('pr'))pop('新的 VO 来了',$('play').clientWidth*.5,60)}}
-   hb.style.width=Math.max(0,hp)+'%';
+   hb.style.width=Math.max(0,hp)+'%';tt+=d;$('ry').setAttribute('opacity',mj*.8);$('wv').setAttribute('transform',`translate(${228+(1-mj)*46} 140) scale(${.7+(1-mj)*.6})`);$('wv').setAttribute('opacity',mj);$('wv').setAttribute('stroke-width',4+mj*7);
    gang.forEach(([id],i)=>{const e=$('q'+id);if(!e)return;hop[id]=Math.max(0,(hop[id]||0)-d*5);e.setAttribute('transform',`translate(${34+i*56} ${382-Math.sin(hop[id]*3.14)*16}) rotate(${-hop[id]*8}) scale(.46) translate(0 -44)`)});
    $('mg').setAttribute('transform',`translate(${105-mj*7} 320) rotate(${-mj*5}) scale(${1.35+mj*.05}) translate(0 -44)`);
-   els.forEach((e,i)=>{j[i]=Math.max(0,j[i]-d*5);const q=j[i],f2=f*f;let x=xs[i]+q*12,y=332,r=q*9,sx=k0,sy=k0,op=1;
+   els.forEach((e,i)=>{j[i]=Math.max(0,j[i]-d*5);const q=j[i],f2=f*f;let x=xs[i]+q*12,y=332,r=q*9,sx=k0*(1+q*.05),sy=k0*(1+Math.sin(tt*2.6+i)*.012-q*.05),op=1;const st=stars[i];st.setAttribute('transform',`translate(${xs[i]-40} ${m>1?210:165}) rotate(${q*40+i*50}) scale(${q>.05?(1.3-q*.5)*(m>1?.7:1):0})`);st.setAttribute('opacity',q);
     if(o.fx==='shrink'){const s=1-.74*u;sx*=s;sy*=s*(1-q*.14);if(f)x+=f2*260}
     else if(o.fx==='blow'){r+=u*13;if(f){x+=f*230;y-=f*380;r+=f*900;sx*=1-f*.5;sy*=1-f*.5}}
+    else if(o.fx==='bury'){r=q*7+Math.sin(tt*30)*q*2;const n=Math.round((f?1:u)*24);if(n!==sheets){sheets=n;$('pp').innerHTML=paper(415,338,n,72)+paper(488,338,n,76)}}
     else if(o.fx==='jump'){y-=Math.sin(q*3.14)*70;r=q*6;if(f){y-=Math.abs(Math.sin(f*16+i))*55;r=Math.sin(f*30+i)*8}}
     else if(o.fx==='balloon'){sx*=1+u*.75;sy*=1+u*.12;if(f){y-=f*330;r=Math.sin(f*14)*12;sx*=1+f*.4;sy*=1+f*.3;if(f>.82)op=0}}
     else{r+=u*8;if(f){sy*=.66;r=-12}}
@@ -293,7 +333,7 @@ const GAME={
   let C=150000,p=0,sh=0,c=0;
   const fin=()=>result('con','',`拔河馆：拉下 ${c} 张 VO。Main Con 的鞋子还在你这边。`);
   mash({t:'拔河馆',tip:'一直点，把 VO 的价钱拉下来。按住也可以。',bg:'#ffb48a',sec:20,
-   scene:`<rect y="318" width="640" height="90" fill="#8b4a2f"/><path d="M320 300v60" stroke="#fff" stroke-width="6" stroke-dasharray="10 7"/><rect x="190" y="18" width="260" height="66" rx="12" fill="#fffaf0"/><text id="pr" x="320" y="64" text-anchor="middle" font-size="36" font-weight="800" fill="#d42a48"></text><g id="tg"><path d="M60 232H580" stroke="#d9a35a" stroke-width="11"/><path d="M60 232H580" stroke="#a9712f" stroke-width="3" stroke-dasharray="7 9"/><path d="M308 214h24v52l-12-10-12 10z" fill="#d42a48"/><g id="m1">${man('qs',150,280,1,'<path d="M10 -46L52 -48" stroke="#dfe4e4" stroke-width="15" stroke-linecap="round"/><circle cx="58" cy="-48" r="10" fill="#f0c096"/>')}</g><g id="m2">${man('con',490,280,-1,'<path d="M10 -46L52 -48" stroke="#e0601a" stroke-width="15" stroke-linecap="round"/><circle cx="58" cy="-48" r="10" fill="#c98a55"/>')}</g></g>`,
+   scene:`<rect y="318" width="640" height="90" fill="#8b4a2f"/><path d="M320 300v60" stroke="#fff" stroke-width="6" stroke-dasharray="10 7"/><rect x="190" y="18" width="260" height="66" rx="12" fill="#fffaf0"/><text id="pr" x="320" y="64" text-anchor="middle" font-size="36" font-weight="800" fill="#d42a48"></text><g id="tg"><path d="M60 232H580" stroke="#d9a35a" stroke-width="11"/><path d="M60 232H580" stroke="#a9712f" stroke-width="3" stroke-dasharray="7 9"/><path d="M308 214h24v52l-12-10-12 10z" fill="#d42a48"/><g id="m1">${man('qs',150,280,1,'<path d="M10 -46L52 -48" stroke="#dfe4e4" stroke-width="15" stroke-linecap="round"/><circle cx="58" cy="-48" r="9" fill="#f0c096" stroke="#3a0f26" stroke-width="2.2"/>')}</g><g id="m2">${man('con',490,280,-1,'<path d="M10 -46L52 -48" stroke="#e0601a" stroke-width="15" stroke-linecap="round"/><circle cx="58" cy="-48" r="9" fill="#c98a55" stroke="#3a0f26" stroke-width="2.2"/>')}</g></g>`,
    hit(n){p+=.03;sh=1;tone(180+p*500,.07,.1,'triangle');if(p>=1){p=0;c++;C=Math.round(rnd(100,300))*1000;tip(`赢了 ${c} 张！他不服气，又拿来一张。`);[523,659,784].forEach((f,i)=>tone(f,.3,.1,'triangle',i*.08))}},
    tick(d){p=Math.max(0,p-.022*d);sh=Math.max(0,sh-d*6);$('pr').textContent=rm(C*(1-.8*p));$('tg').setAttribute('transform',`translate(${-p*95-sh*7} 0)`);$('m1').setAttribute('transform',`rotate(${-9-sh*5} 150 320)`);$('m2').setAttribute('transform',`rotate(${9-p*22+sh*3} 490 320)`)},
    words:['拉！','便宜点！','嘿咻！','太贵了！'],lines:['Main Con：“老朋友，不要这样！”','Main Con：“我的鞋子！”','Main Con：“这个已经亏本了！”'],end:fin});
@@ -364,8 +404,8 @@ for(const k in SC)GAME[k]=()=>scold(k);
 const play=k=>{enterHallLater=k;GAME[k]();enterHall(k);if(cbNext){NET.cb=cbNext;cbNext=null}};let enterHallLater,cbNext=null;
 
 /* ===== 大厅 ===== */
-const face=(k,x,y,w)=>`<svg x="${x}" y="${y}" width="${w}" height="${w*1.22}" viewBox="24 2 72 88"><path d="M26 92q0-24 34-24t34 24z" fill="${WHO[k].sh}"/>${head(WHO[k]).replace('class="shut"','display="none"').replace('M54 55q6 5 12 0','M53 59q7 -7 14 0')}</svg>`;
-const yellPic=(k)=>{const o=SC[k];return bgx(o.bg,o.fl,(o.w.length>1?o.w.map((w,i)=>face(w,52+i*44,26,58)).join(''):face(o.w[0],82,8,90))+'<path d="M8 66l12-4 24-18v48L20 76 8 74z" fill="#d42a48"/><path d="M50 52l12-6M52 67h14M50 82l12 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/>')};
+const face=(k,x,y,w)=>pt(WHO[k],'sad',`x="${x}" y="${y}" width="${w}" height="${w*1.25}"`);
+const yellPic=(k)=>{const o=SC[k];return bgx(o.bg,o.fl,`<g transform="translate(0 -8) scale(.31)">${BGS[k]}</g><rect x="-300" y="96" width="800" height="60" fill="${o.fl}"/>`+(o.w.length>1?o.w.map((w,i)=>face(w,56+i*46,28,58)).join(''):face(o.w[0],88,6,92))+'<g stroke="#3a0f26" stroke-width="2.2" stroke-linejoin="round"><path d="M6 62l13-4 26-19v54L19 76 6 73z" fill="#d42a48"/><ellipse cx="45" cy="66" rx="5" ry="27" fill="#fff"/></g><path d="M56 48l12-7M59 66h15M56 84l12 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/>')};
 const wrap=(s,x,y,w,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})">${s.replace('<svg ',`<svg width="${w}" height="${w}" `)}</g>`;
 const PIC={
  zen:bgx('#cfe8d2','#8fb58f','<circle cx="100" cy="50" r="40" fill="#fff6c9"/><path d="M66 100q34-26 68 0z" fill="#fff"/><path d="M84 92q0-32 16-32t16 32z" fill="#f4f4ee"/><circle cx="100" cy="48" r="12" fill="#f0c096"/><path d="M88 46q0-13 12-13t12 13q-12-6-24 0z" fill="#1d1512"/><path d="M94 49q2 2 4 0M102 49q2 2 4 0" stroke="#123238" stroke-width="1.6" fill="none"/><path d="M30 98V62M30 74q-14-4-14-16M30 70q14-4 14-18M170 98V60M170 74q14-4 14-16" stroke="#3f8a55" stroke-width="5" fill="none" stroke-linecap="round"/>'),
@@ -382,24 +422,27 @@ const PIC={
  luck:bgx('#7d1230','#5a0c22','<rect x="66" y="22" width="68" height="68" rx="14" fill="#fff" transform="rotate(12 100 56)"/><g fill="#d42a48"><circle cx="84" cy="36" r="7"/><circle cx="104" cy="58" r="7"/><circle cx="117" cy="76" r="7"/><circle cx="119" cy="42" r="7"/><circle cx="80" cy="70" r="7"/></g>')
 };
 for(const k in SC)PIC[k]=yellPic(k);
-const HALL=[['骂人区',[['vo','VO 吵架馆','吵到他投降'],['cons','骂顾问馆','三个一起骂飞'],['client','骂 Client 馆','骂到他缩小'],['sub','骂 Subcon 馆','骂去下一个工地'],['team','骂 Team 馆','骂到全部跳起来'],['boss','骂上司馆','骂到他变气球']]],
+const HALL=[['骂人区',[['vo','VO 吵架馆','吵到他投降'],['cons','骂顾问馆','三个一起骂飞'],['qs','骂 QS 馆','用纸埋了他'],['client','骂 Client 馆','骂到他缩小'],['sub','骂 Subcon 馆','骂去下一个工地'],['team','骂 Team 馆','骂到全部跳起来'],['boss','骂上司馆','骂到他变气球']]],
  ['动手区',[['smash','砸东西馆','全部可以砸'],['gym','沙包馆','一直打'],['desk','退件馆','狂盖“退”'],['arch','丢图纸馆','丢到第 100 版'],['ccm','甩锅馆','全部打回去'],['con','拔河馆','把 VO 拉下来']]],
  ['还没够区',[['eng','打桩馆','咚咚咚'],['talk','戳废话馆','划过去就破'],['run','逃离老板馆','冲进电梯'],['bar','酒吧','按住就倒'],['zen','打坐馆','什么都不用做'],['luck','随便一馆','懒得选就点这个']]]];
-$('halls').innerHTML=HALL.map(([t,a])=>`<h2 class="sec">${t}</h2><div class="grid">${a.map(([k,n,s])=>`<button class="rm" data-r="${k}">${PIC[k]}<span>${n}<small>${s}</small></span></button>`).join('')}</div>`).join('');
-$('halls').onclick=e=>{const b=e.target.closest('.rm');if(!b||G)return;let k=b.dataset.r;if(k==='luck')k=pick(Object.keys(GAME));tone(520,.08);play(k)};
+const other=()=>NET.role==='c'?'cons':'qs';
+function hub(){$('halls').innerHTML=HALL.map(([t,a])=>`<h2 class="sec">${t}</h2><div class="grid">${a.filter(q=>q[0]!==other()).map(([k,n,s])=>`<button class="rm" data-r="${k}">${PIC[k]}<span>${n}<small>${s}</small></span></button>`).join('')}</div>`).join('');$('d1').innerHTML=mini(ROLE.q);$('d2').innerHTML=mini(ROLE.c);for(const[k,b]of[['q','d1'],['c','d2']])$(b).style.cssText=NET.role===k?'outline:4px solid #ffd447;border-radius:50%':''}
+$('halls').onclick=e=>{const b=e.target.closest('.rm');if(!b||G)return;let k=b.dataset.r;if(k==='luck')k=pick(Object.keys(GAME).filter(q=>q!==other()));tone(520,.08);play(k)};
 addEventListener('keydown',e=>{if(!G)return;if(e.key==='Escape'){over();return}if(e.target.tagName==='INPUT')return;if(G.key&&e.key===' '){if(e.target.closest&&e.target.closest('.chips,.own,#out'))return;e.preventDefault();G.key(e)}});
 addEventListener('keyup',e=>{if(G&&G.keyup&&e.key===' ')G.keyup()});
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'声音：关':'声音：开';try{localStorage.setItem('qs-faxie-mute',muted?'1':'0')}catch(e){}};
 function boot(s){let o=s&&s.g;try{muted=localStorage.getItem('qs-faxie-mute')==='1';if(!o)o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(o&&typeof o.yell==='number')Object.assign(g,o);if(muted)$('mute').textContent='声音：关';stat();requestAnimationFrame(loop)}
 function door(){
-  $('card').innerHTML='<div id="door"><h2>先写名字，再进来骂</h2><p>大家会在馆里看到你的名字和你骂了几下。这里不能聊天，只能发泄。</p><nav class="lang" aria-label="Language"><a href="/" data-l="zh" lang="zh-Hans" aria-current=true>中文</a><a href="/en" data-l="en" lang="en">English</a><a href="/ms" data-l="ms" lang="ms">Melayu</a></nav><form class="own" id="nf"><input id="nick" maxlength="10" autocomplete="off" placeholder="例如：累累的QS" aria-label="你的名字"><button>进馆</button></form><small>最多 10 个字。建议用花名，不要写真名、公司名或电话。</small></div>';
+  $('card').innerHTML='<div id="door"><h2>先写名字，再进来骂</h2><p>大家会在馆里看到你的名字和你骂了几下。这里不能聊天，只能发泄。</p><div class="role" id="rl"><button type="button" data-k="q">'+pt(ROLE.q)+'QS<small>算钱的那个</small></button><button type="button" data-k="c">'+pt(ROLE.c)+'顾问<small>Architect、Engineer</small></button></div><nav class="lang" aria-label="Language"><a href="/" data-l="zh" lang="zh-Hans" aria-current=true>中文</a><a href="/en" data-l="en" lang="en">English</a><a href="/ms" data-l="ms" lang="ms">Melayu</a></nav><form class="own" id="nf"><input id="nick" maxlength="10" autocomplete="off" placeholder="例如：累累的QS" aria-label="你的名字"><button>进馆</button></form><small>最多 10 个字。建议用花名，不要写真名、公司名或电话。</small></div>';
   $('nick').value=NET.want;$('veil').hidden=false;$('nick').focus();
+  const mark=()=>{for(const b of $('rl').children)b.setAttribute('aria-pressed',b.dataset.k===NET.role)};mark();$('rl').onclick=e=>{const b=e.target.closest('button');if(!b)return;NET.role=b.dataset.k;mark();tone(520,.08);try{localStorage.setItem('qs-role',NET.role)}catch(_){}hub()};
   $('nf').onsubmit=e=>{e.preventDefault();const first=!NET.ws;NET.want=$('nick').value.trim()||'匿名QS'+Math.floor(100+Math.random()*900);try{localStorage.setItem('qs-nick',NET.want)}catch(_){}
-    $('veil').hidden=true;$('card').innerHTML='';say(`${NET.want}，欢迎光临。选一间进去，一直点就好。`);first?dial():tx({t:'hi',n:NET.want})};
+    $('veil').hidden=true;$('card').innerHTML='';say(`${NET.want}，欢迎光临。选一间进去，一直点就好。`);first?dial():tx({t:'hi',n:NET.want,r:NET.role})};
 }
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.lang a');if(a)try{localStorage.setItem('qs-lang',a.dataset.l);const n=$('nick');if(n&&n.value.trim())localStorage.setItem('qs-nick',n.value.trim())}catch(_){}});
 $('nm').onclick=()=>{if(!G)door()};
-try{NET.want=localStorage.getItem('qs-nick')||''}catch(e){}
+try{NET.want=localStorage.getItem('qs-nick')||'';if(localStorage.getItem('qs-role')==='c')NET.role='c'}catch(e){}hub();
+$('city').innerHTML=rep(26,i=>{const h=70+(i*67%150);return `<rect x="${i*48-10}" y="${300-h}" width="44" height="${h}" fill="#3a0820"/>`+rep(Math.floor(h/24)*2,q=>(i+q*3)%4?'':`<rect x="${i*48+q%2*18}" y="${312-h+(q>>1)*22}" width="8" height="10" fill="#ffb13d"/>`)});
 boot({});door();
 }
 </script>
