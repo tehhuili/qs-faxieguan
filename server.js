@@ -8,11 +8,14 @@ const HALLS = [...SCOLD, 'smash', 'gym', 'desk', 'arch', 'ccm', 'con', 'eng', 't
 const ROOM_MAX = 30, CONN_MAX = 600, IP_MAX = 40, HITS_PER_SEC = 12, LINES = 13;
 const BLOCK = ['fuck', 'shit', 'bitch', 'cunt', 'nigg', 'puki', 'babi', 'lancau', 'sohai', 'pukimak', '傻逼', '操你', '妈的', '他妈', '仆街', '婊', '强奸', '习近平'];
 
-const page = fs.readFileSync(path.join(__dirname, 'index.html'));
+const load = f => fs.readFileSync(path.join(__dirname, f));
+const zh = load('index.html'), en = load('en.html');
+const PAGES = { '/': zh, '/index.html': zh, '/en': en, '/en/': en };
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
-  if (url !== '/' && url !== '/index.html') { res.writeHead(404); return res.end(); }
+  const page = Object.hasOwn(PAGES, url) && PAGES[url];
+  if (!page) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' });
   res.end(page);
 });
@@ -26,7 +29,7 @@ function cleanName(v) {
   s = [...s].slice(0, 10).join('');
   const flat = s.toLowerCase().replace(/[ ._-]/g, '');
   // 不准把名字当留言板：长数字（电话）、网址、脏话都换掉
-  if (!flat || /\d{5,}/.test(flat) || /www|http|\.(com|my|net|co)/i.test(s) || BLOCK.some(b => flat.includes(b))) return '匿名QS' + Math.floor(100 + Math.random() * 900);
+  if (!flat || /\d{5,}/.test(flat) || /www|http|\.(com|my|net|co)/i.test(s) || BLOCK.some(b => flat.includes(b))) return 'QS' + Math.floor(100 + Math.random() * 900);
   return s;
 }
 const send = (p, m) => { if (p.ws.readyState === 1 && p.ws.bufferedAmount < 65536) p.ws.send(JSON.stringify(m)); };

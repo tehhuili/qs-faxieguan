@@ -2,6 +2,8 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
+<script>try{const l=localStorage.getItem('qs-lang');if(l==='en'||(!l&&!(navigator.languages||[navigator.language]).some(x=>/^zh/i.test(x))))location.replace('/en')}catch(e){}</script>
+<link rel="alternate" hreflang="en" href="/en">
 <title>QS 发泄馆</title>
 <meta name="description" content="QS 专用发泄馆，免费，多人一起骂 VO、骂顾问、骂 Client。只能发泄，不能聊天。">
 <meta property="og:title" content="QS 发泄馆">
@@ -24,10 +26,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #1c6a73;outline-offse
 </head>
 <body>
 <style>
-header{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding:10px 18px}
+header{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 18px}
 header h1{font-size:30px;margin-right:auto;color:var(--sun)}
 header div{font-size:13px;line-height:1.25}header b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
-.bar{display:block;height:14px;border-radius:7px;background:#0004;overflow:hidden;width:150px;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#ff5a3d);width:100%;transition:width .2s}
+.bar{display:block;height:14px;border-radius:7px;background:#0004;overflow:hidden;width:92px;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#ff5a3d);width:100%;transition:width .2s}
 header button{background:#a82a4a;color:#fff;min-height:44px;font-size:14px}
 main{max-width:1240px;margin:auto;padding:14px 16px 30px}
 #say{background:var(--paper);border-radius:12px;padding:9px 16px;margin-bottom:6px}
@@ -38,6 +40,7 @@ main{max-width:1240px;margin:auto;padding:14px 16px 30px}
 .rm span{padding:7px 11px 9px;line-height:1.3}.rm small{display:block;font-weight:500;font-size:13.5px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header h1{width:100%}.bar{width:100px}}
+.lang{display:flex;gap:4px;background:#0003;border-radius:10px;padding:3px}.lang a{color:inherit;text-decoration:none;font-weight:800;font-size:14px;padding:9px 12px;border-radius:8px;min-height:38px}.lang a[aria-current]{background:var(--sun);color:var(--ink)}.lang a:focus-visible{outline:3px solid #1c6a73}#door .lang{background:#f3dcd2;width:max-content;margin:12px 0}#door .lang a{font-size:16px;padding:9px 18px}
 </style>
 <header>
   <h1>QS 发泄馆</h1>
@@ -46,6 +49,7 @@ main{max-width:1240px;margin:auto;padding:14px 16px 30px}
   <div>大家一共发泄<b id="all">0 下</b></div>
   <div>你骂了<b id="yn">0 句</b></div>
   <div>你动手<b id="hn">0 下</b></div>
+  <nav class="lang" aria-label="Language"><a href="/" data-l="zh" lang="zh-Hans" aria-current=true>中文</a><a href="/en" data-l="en" lang="en">English</a></nav>
   <button id="nm">改名</button>
   <button id="mute">声音：开</button>
 </header>
@@ -195,7 +199,7 @@ const PAN='<svg viewBox="0 0 100 100"><path d="M68 62l26 26" stroke="#7a3f1d" st
 
 
 /* ===== 骂人馆 ===== */
-const own={};
+const own={},wid=s=>[...s].reduce((a,c)=>a+(c.charCodeAt(0)<0x2e80?.56:1),0);
 const SC={
  vo:{t:'VO 吵架馆',w:['con'],bg:'#ff9b6a',fl:'#8b4a2f',fx:'clash',
   lines:['这个 VO 不成立！','证据呢？！','没有 Instruction！','单价是用抽签的吗？','你算到外星去了！','这个合同里面有！','重复 claim 第三次了！','数量自己会生小孩？','迟交还敢大声！','一粒螺丝八千？！','利润加利润加利润？','退回去！重新做！','你当我计算机坏掉？'],
@@ -223,9 +227,9 @@ function scold(id){
   const o=SC[id],m=o.w.length,xs=m>1?[375,470,565]:[490],k0=m>1?1.02:1.45;own[id]=own[id]||[];
   stage(o.t,'一直点就一直骂，按住也可以。自己写的话只有你看得到。',`<form class="own" id="of"><input id="own" maxlength="24" autocomplete="off" placeholder="自己写一句，例如：我不要加班！" aria-label="自己写要骂的话"><button>骂！</button></form><div id="play" style="background:${o.bg}"><svg style="overflow:visible" viewBox="0 0 640 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="#ffffff2b">${Array.from({length:12},(_,i)=>`<path d="M150 210L${150+900*Math.cos(i*.5236)} ${210+900*Math.sin(i*.5236)}L${150+900*Math.cos(i*.5236+.2)} ${210+900*Math.sin(i*.5236+.2)}z"/>`).join('')}</g><rect x="-900" y="330" width="2440" height="90" fill="${o.fl}"/>${o.fx==='clash'?'<rect x="238" y="60" width="180" height="50" rx="10" fill="#fffaf0"/><text id="pr" x="328" y="95" text-anchor="middle" font-size="27" font-weight="800" fill="#d42a48"></text>':''}${o.w.map((w,i)=>`<g id="v${i}">${vic(w)}</g>`).join('')}<g id="fg" display="none"><path d="M560 330V190" stroke="#7a3f1d" stroke-width="8"/><path d="M560 190h-86q14 26 0 52h86z" fill="#fff"/><text x="520" y="224" text-anchor="middle" font-size="19" font-weight="800" fill="#3a0d1c">投降</text></g><g id="mg">${ME}</g><g id="gang"></g></svg><div id="hp">他的气势<span><i></i></span></div><div id="bk">${o.back[0]}</div><button class="full" id="hit" aria-label="骂"></button></div>`);
   let hp=100,j=m>1?[0,0,0]:[0],mj=0,f=0,n=0,held=false,rep=0,en=.8,price=Math.round(rnd(80,300))*1000,last='';
-  const word=(s,ax,ay,bx,by,c,z)=>{const P=$('play');if(!P)return;const e=document.createElement('span');e.className='wd';e.textContent=s;e.style.cssText=`--a:${ax}px;--b:${ay}px;--x:${bx}px;--y:${by}px;--r:${rnd(-14,14)}deg;color:${c};font-size:${z}px`;P.append(e);setTimeout(()=>e.remove(),640)};
+  const word=(s,ax,ay,bx,by,c,z)=>{const P=$('play');if(!P)return;const hw=wid(s)*z*.6+14;bx=Math.max(hw,Math.min(P.clientWidth-hw,bx));const e=document.createElement('span');e.className='wd';e.textContent=s;e.style.cssText=`--a:${ax}px;--b:${ay}px;--x:${bx}px;--y:${by}px;--r:${rnd(-14,14)}deg;color:${c};font-size:${z}px`;P.append(e);setTimeout(()=>e.remove(),640)};
   const yell=t=>{if(!G)return;n++;mj=1;const P=$('play'),W=P.clientWidth,H=P.clientHeight,O=own[id];let s=t;if(!s)do s=O.length&&Math.random()<.4?pick(O):pick(o.lines);while(s===last&&o.lines.length>1&&O.length!==1);last=s;vent(1,o.lines.indexOf(s));
-   const z=Math.min(cl(W/20,19,38)*rnd(.85,1.2),W*.66/Math.max(4,s.length)*1.05);word(s,W*.36,H*.5,W*rnd(.58,.74),H*rnd(.24,.66),pick(['#fff','#ffd447','#ffb3a0']),z);
+   const z=Math.min(cl(W/20,19,38)*rnd(.85,1.2),W*.66/Math.max(4,wid(s))*1.05);word(s,W*.36,H*.5,W*rnd(.58,.74),H*rnd(.24,.66),pick(['#fff','#ffd447','#ffb3a0']),z);
    const p=rnd(190,330);tone(p,.17,.12,'sawtooth',0,p*.55);tone(p*1.5,.12,.05,'square',.02,p*.8);
    if(!f){if(!NET.live)hp-=t?5:2.4;j[Math.floor(Math.random()*m)]=1}
    if(n%6===0)$('bk').textContent=pick(o.back);
@@ -326,7 +330,7 @@ const GAME={
  },
  zen(){
   let hold=false,ok=0,t=0,ph=-1;const TH=['VO','CCM','“在吗？”','第 49 版','Final Account','尽快','保留款'];
-  stage('打坐馆','什么都不用做。看着圆圈，跟着呼吸就好。',`<div id="play" style="background:#cfe8d2"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-300 250q300-90 500-20t500-10v120H-300z" fill="#a9d3b0"/><path d="M-300 275q350-50 1000 0v60H-300z" fill="#7fb58c"/><circle id="r2" cx="200" cy="140" fill="#fff6"/><circle id="r1" cx="200" cy="140" fill="#fff3b8"/><g id="th" font-size="17" font-weight="800" fill="#2f5f4a" text-anchor="middle"></g><path d="M130 262q70-50 140 0z" fill="#fff"/><path d="M168 246q0-62 32-62t32 62z" fill="#f4f4ee"/><circle cx="200" cy="162" r="23" fill="#f0c096"/><path d="M177 158q0-25 23-25t23 25q-23-11-46 0z" fill="#1d1512"/><path d="M188 164q4 4 8 0M204 164q4 4 8 0M195 174q5 3 10 0" stroke="#123238" stroke-width="2.4" fill="none" stroke-linecap="round"/><text id="bt" x="200" y="256" text-anchor="middle" font-size="24" font-weight="800" fill="#123238" stroke="#fff" stroke-width="6" paint-order="stroke"></text></svg><button class="full" id="hit" aria-label="按住吸气"></button></div>`);
+  stage('打坐馆','什么都不用做。看着圆圈，跟着呼吸就好。',`<div id="play" style="background:#cfe8d2"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-300 250q300-90 500-20t500-10v120H-300z" fill="#a9d3b0"/><path d="M-300 275q350-50 1000 0v60H-300z" fill="#7fb58c"/><circle id="r2" cx="200" cy="140" fill="#fff6"/><circle id="r1" cx="200" cy="140" fill="#fff3b8"/><g id="th" font-size="17" font-weight="800" fill="#2f5f4a" text-anchor="middle"></g><path d="M130 262q70-50 140 0z" fill="#fff"/><path d="M168 246q0-62 32-62t32 62z" fill="#f4f4ee"/><circle cx="200" cy="162" r="23" fill="#f0c096"/><path d="M177 158q0-25 23-25t23 25q-23-11-46 0z" fill="#1d1512"/><path d="M188 164q4 4 8 0M204 164q4 4 8 0M195 174q5 3 10 0" stroke="#123238" stroke-width="2.4" fill="none" stroke-linecap="round"/><text id="bt" x="200" y="232" text-anchor="middle" font-size="24" font-weight="800" fill="#123238" stroke="#fff" stroke-width="6" paint-order="stroke"></text></svg><button class="full" id="hit" aria-label="按住吸气"></button></div>`);
   $('th').innerHTML=TH.map((s,i)=>`<text data-i="${i}">${s}</text>`).join('');const el=[...$('th').children],b=$('hit');b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId)}catch(_){}hold=true};b.onpointerup=b.onpointercancel=()=>hold=false;
   run(21,()=>result('zen','心很静',`你${'进入了没有 VO 的世界。那里很安静，也没有人加泳池。'}`,0,-cl(12+ok*1.15,12,42)),d=>{t+=d;const p=t%7,inn=p<3.5,k=inn?p/3.5:1-(p-3.5)/3.5,s=(1-Math.cos(k*Math.PI))/2;ok+=d;if(ph!==+inn){ph=+inn;$('bt').textContent=inn?'吸气……':'吐气……';tone(inn?330:247,2.6,.06,'sine')}$('r1').setAttribute('r',44+s*62);$('r2').setAttribute('r',60+s*84);const far=1+ok*.045;el.forEach((e,i)=>{const a=i/7*6.28+t*.12;e.setAttribute('x',200+Math.cos(a)*150*far);e.setAttribute('y',140+Math.sin(a)*96*far);e.setAttribute('opacity',cl(1-ok/22,0,1))})});G.key=e=>{if(e.key===' ')hold=true};G.keyup=()=>hold=false;
  },
@@ -386,11 +390,12 @@ addEventListener('keyup',e=>{if(G&&G.keyup&&e.key===' ')G.keyup()});
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'声音：关':'声音：开';try{localStorage.setItem('qs-faxie-mute',muted?'1':'0')}catch(e){}};
 function boot(s){let o=s&&s.g;try{muted=localStorage.getItem('qs-faxie-mute')==='1';if(!o)o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(o&&typeof o.yell==='number')Object.assign(g,o);if(muted)$('mute').textContent='声音：关';stat();requestAnimationFrame(loop)}
 function door(){
-  $('card').innerHTML='<div id="door"><h2>先写名字，再进来骂</h2><p>大家会在馆里看到你的名字和你骂了几下。这里不能聊天，只能发泄。</p><form class="own" id="nf"><input id="nick" maxlength="10" autocomplete="off" placeholder="例如：累累的QS" aria-label="你的名字"><button>进馆</button></form><small>最多 10 个字。建议用花名，不要写真名、公司名或电话。</small></div>';
+  $('card').innerHTML='<div id="door"><h2>先写名字，再进来骂</h2><p>大家会在馆里看到你的名字和你骂了几下。这里不能聊天，只能发泄。</p><nav class="lang" aria-label="Language"><a href="/" data-l="zh" lang="zh-Hans" aria-current=true>中文</a><a href="/en" data-l="en" lang="en">English</a></nav><form class="own" id="nf"><input id="nick" maxlength="10" autocomplete="off" placeholder="例如：累累的QS" aria-label="你的名字"><button>进馆</button></form><small>最多 10 个字。建议用花名，不要写真名、公司名或电话。</small></div>';
   $('nick').value=NET.want;$('veil').hidden=false;$('nick').focus();
   $('nf').onsubmit=e=>{e.preventDefault();const first=!NET.ws;NET.want=$('nick').value.trim()||'匿名QS'+Math.floor(100+Math.random()*900);try{localStorage.setItem('qs-nick',NET.want)}catch(_){}
     $('veil').hidden=true;$('card').innerHTML='';say(`${NET.want}，欢迎光临。选一间进去，一直点就好。`);first?dial():tx({t:'hi',n:NET.want})};
 }
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.lang a');if(a)try{localStorage.setItem('qs-lang',a.dataset.l);const n=$('nick');if(n&&n.value.trim())localStorage.setItem('qs-nick',n.value.trim())}catch(_){}});
 $('nm').onclick=()=>{if(!G)door()};
 try{NET.want=localStorage.getItem('qs-nick')||''}catch(e){}
 boot({});door();
