@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: qs-faxieguan
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health

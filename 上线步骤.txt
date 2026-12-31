@@ -1,0 +1,26 @@
+QS 发泄馆 联机版：上线步骤（不用写代码，大约十几分钟）
+
+一、放上 GitHub
+1. 到 https://github.com 注册或登录。
+2. 右上角 + ，New repository，名字写 qs-faxieguan，按 Create repository。
+3. 按 “uploading an existing file”，把这个文件夹里面的文件全部拖进去，按 Commit changes。
+   （index.html、server.js、package.json、package-lock.json、render.yaml。不要拖整个 zip。）
+
+二、放上 Render
+1. 到 https://render.com ，用 GitHub 账号登录。
+2. 按 New，选 Web Service，选 qs-faxieguan。
+3. Build Command 写：npm install
+   Start Command 写：npm start
+   Instance Type 选：Free
+   Region 选 Singapore（离马来西亚近）
+4. 按 Deploy。等它显示 Live，上面的网址就是公开链接。
+
+三、测试
+用手机和电脑同时打开网址，写不同名字，进同一个馆，应该会看到对方。
+
+免费版要知道的事
+- 15 分钟没有人玩就会睡觉，下一个人打开要等大约 1 分钟。
+- 人多了，在 Render 升级付费方案就不会睡。
+- “大家一共发泄”的数字在服务器重启后会归零。
+
+要改限制，在 server.js 上面几行：ROOM_MAX（每个馆分房人数）、CONN_MAX（总人数）、BLOCK（不准用的名字）。
