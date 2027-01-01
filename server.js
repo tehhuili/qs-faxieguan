@@ -9,8 +9,8 @@ const ROOM_MAX = 30, CONN_MAX = 600, IP_MAX = 40, HITS_PER_SEC = 12, LINES = 13;
 const BLOCK = ['fuck', 'shit', 'bitch', 'cunt', 'nigg', 'puki', 'babi', 'lancau', 'sohai', 'pukimak', '傻逼', '操你', '妈的', '他妈', '仆街', '婊', '强奸', '习近平'];
 
 const load = f => fs.readFileSync(path.join(__dirname, f));
-const zh = load('index.html'), en = load('en.html'), ms = load('ms.html'), siapPage = load('siap.html');
-const PAGES = { '/': zh, '/index.html': zh, '/en': en, '/en/': en, '/ms': ms, '/ms/': ms, '/siap': siapPage, '/siap/': siapPage };
+const zh = load('index.html'), en = load('en.html'), ms = load('ms.html'), siapPage = load('siap.html'), quiz = load('quiz.html');
+const PAGES = { '/': zh, '/index.html': zh, '/en': en, '/en/': en, '/ms': ms, '/ms/': ms, '/siap': siapPage, '/siap/': siapPage, '/quiz': quiz, '/quiz/': quiz };
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }

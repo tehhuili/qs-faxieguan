@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>你是哪一种 QS？ What Kind of QS Are You?</title>
+<meta name="description" content="6 silly questions, 1 minute, and a character card to share. 中文 / English / Melayu.">
+<meta property="og:title" content="你是哪一种 QS？ What kind of QS are you?">
+<meta property="og:description" content="6 题，1 分钟，测出你的隐藏身份。Six silly questions and a card to share. 中文 / English / Melayu">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;800&family=Noto+Sans+SC:wght@500;800&display=swap">
+<style>
+:root{--ink:#2b1020;--bg:#ffd447}
+*{box-sizing:border-box;min-width:0}html,body{min-height:100%;margin:0}
+body{color-scheme:light;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;transition:background .4s;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.15;margin:0}h1{font-size:clamp(34px,8vw,58px)}h2{font-size:clamp(24px,5vw,34px)}p{margin:10px 0}
+button,.btn{font:800 17px/1.35 inherit;font-family:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;min-height:50px;padding:11px 18px;cursor:pointer;box-shadow:0 5px 0 var(--ink);text-decoration:none;display:inline-block;text-align:center}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #2f6fc0;outline-offset:3px}
+.go{background:#d42a48;color:#fff;font-size:20px;padding:13px 30px}
+header{display:flex;justify-content:flex-end;padding:12px 16px}nav{display:flex;gap:4px;background:#fff8;border-radius:12px;padding:4px}nav button{border:0;box-shadow:none;background:none;min-height:42px;padding:6px 13px;font-size:15px}nav [aria-pressed=true]{background:var(--ink);color:#fff}
+main{max-width:760px;margin:auto;padding:6px 18px 40px}
+#line{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:18px 0 0;align-items:end}#line svg{width:100%;display:block}
+#line div{border-bottom:8px solid var(--ink)}
+input{font:800 18px/1.3 inherit;font-family:inherit;width:100%;max-width:380px;min-height:50px;border:3px solid var(--ink);border-radius:14px;padding:9px 16px;background:#fff;color:var(--ink);display:block;margin:6px 0 16px}label{font-weight:800;display:block;margin-top:18px}
+.prog{display:flex;gap:6px;margin:4px 0 22px}.prog i{flex:1;height:12px;border-radius:6px;background:#fff9;border:2px solid var(--ink)}.prog .on{background:#d42a48}
+.ans{display:grid;gap:13px;margin-top:22px}.ans button{text-align:left;font-size:18px;padding:15px 20px}.ans button:hover{background:#fff3c4}
+#card{width:100%;max-width:460px;display:block;margin:0 auto 20px;border-radius:20px;box-shadow:0 8px 0 #0003}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.more{margin-top:26px;border-top:3px solid var(--ink);padding-top:16px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Language" id="lg"><button data-l="zh">中文</button><button data-l="en">English</button><button data-l="ms">Melayu</button></nav></header>
+<main id="app" aria-live="polite"></main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const OL='stroke="#3a0f26" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+function head(s,mood){
+  const hr={short:'<path d="M38 43q-4-28 22-28t22 28q-4-3-6-12-6 4-13 2l-4-5q-6 6-14 5-2 6-7 10z"/>',bob:'<path d="M35 63q-7-48 25-48t25 48q-7 4-9-1 2-20-5-29-14 7-24 2-5 10-3 27-3 5-9 1z"/>',bald:'<path d="M38 47q-5-11 1-18 4 7 2 17zM82 47q5-11-1-18-4 7-2 17z"/><path d="M48 21q12-6 24 1M50 25q10-4 19 1" stroke="currentColor" fill="none"/>',bun:'<circle cx="60" cy="11" r="9.5"/><path d="M38 45q-3-30 22-30t22 30q-5-6-8-15-14 0-23-2-5 10-13 17z"/>',slick:'<path d="M38 41q-2-28 25-27 21 1 19 27-4-4-5-10-12-9-31-3-4 6-8 13z"/><path d="M46 27q14-7 30 1" stroke="#fff5" fill="none"/>',curl:'<g><circle cx="42" cy="32" r="9"/><circle cx="48" cy="21" r="10"/><circle cx="60" cy="16" r="10"/><circle cx="72" cy="21" r="10"/><circle cx="78" cy="32" r="9"/><circle cx="39" cy="44" r="7"/><circle cx="81" cy="44" r="7"/></g>',hat:'<path d="M36 34q0-24 24-24t24 24z"/><path d="M55 11h10v22H55z" fill="#0000001f" stroke="none"/><rect x="30" y="31" width="60" height="7" rx="3.5"/>'}[s.h];
+  const mouth=mood==='mad'?'<path d="M50 53q12-7 23 1 1 12-11 12-11 0-12-13z" fill="#7d1230"/><path d="M53 54q9-4 17 0l-1 3H54z" fill="#fff" stroke="none"/><path d="M56 63q6-4 11 0-5 3-11 0z" fill="#ff7a86" stroke="none"/>':mood==='sad'?'<path d="M53 60q7-7 14 0" fill="none"/>':'<path d="M53 55q7 7 14 0" fill="none"/>';
+  const brow=mood==='mad'?'M45 34l12 6M76 34l-12 6':mood==='sad'?'M46 39l9-4M75 39l-9-4':'M47 36q4-3 9-1M65 35q5-2 9 1';
+  const eye=(x)=>`<ellipse cx="${x}" cy="45" rx="5.4" ry="${mood==='mad'?4.6:5.8}" fill="#fff" stroke="#3a0f26" stroke-width="1.4"/><circle cx="${x+(mood?0:.8)}" cy="${mood==='sad'?46.5:45.4}" r="3" fill="#2a0d1a"/><circle cx="${x+1.6}" cy="43.6" r="1.1" fill="#fff"/>`;
+  return `<g class="head"><g ${OL}><rect x="53" y="58" width="14" height="15" fill="${s.sk}"/><circle cx="39" cy="46" r="4.6" fill="${s.sk}"/><circle cx="81" cy="46" r="4.6" fill="${s.sk}"/><ellipse cx="60" cy="43" rx="21" ry="22" fill="${s.sk}"/></g><path d="M53 64q7 5 14 0v4q-7 4-14 0z" fill="#0000002b"/><ellipse cx="60" cy="43" rx="20" ry="21" fill="url(#gf)"/><g fill="#ff5f5f" opacity="${mood==='mad'?.55:.28}"><ellipse cx="45.5" cy="53" rx="4.6" ry="3"/><ellipse cx="74.5" cy="53" rx="4.6" ry="3"/></g><path d="M60 47q3 4-1 5" ${OL} fill="none" stroke-width="1.7"/><g fill="${s.hc}" color="${s.hc}" ${OL}>${hr}</g>${/bald|slick/.test(s.h)?'':'<path d="M45 25q4-6 12-7" stroke="#fff" stroke-opacity=".38" stroke-width="3.2" fill="none" stroke-linecap="round"/>'}<g class="open">${eye(52)}${eye(69)}</g><path d="${brow}" stroke="#2a0d1a" stroke-width="${mood==='mad'?3.6:2.6}" fill="none" stroke-linecap="round"/><g class="open2" ${OL}>${mouth}</g><g class="shut" fill="none" stroke="#3a0f26" stroke-width="2.5" stroke-linecap="round"><path d="M48 46q4 3 8 0M65 46q4 3 8 0"/></g>${s.gl?'<g fill="#ffffff2e" stroke="#2a0d1a" stroke-width="2.3"><circle cx="52" cy="45" r="8.2"/><circle cx="69" cy="45" r="8.2"/><path d="M43.8 44l-5-2M77.2 44l4-2"/></g>':''}</g>`;
+}
+// 衣服：以脖子为中心，全身和半身共用
+const cloth=s=>({vest:'<path d="M-22 -60L-15 0h9L-9 -70zM22 -60L15 0H6L9 -70z" fill="#ffe27a"/><path d="M-30 -24q30 8 60 0v9q-30 8-60 0z" fill="#e9eef0"/><path d="M0-68V0" stroke="#0003" stroke-width="2"/>',
+ suit:'<path d="M-10 -71L0 -34L10 -71z" fill="#fff"/><path d="M-3.5 -66h7l3 23-6.5 9-6.5-9z" fill="#c22f3f"/><path d="M-12 -71L-20 -52L0 -28L20 -52L12 -71L0 -34z" fill="#0000002e"/><circle cy="-18" r="2.4" fill="#ffe27a"/><circle cy="-7" r="2.4" fill="#ffe27a"/><path d="M12 -44h10l-2 7h-8z" fill="#fff"/>',
+ turtle:'<path d="M-10 -78h20v11q-10 5-20 0z" fill="#0006"/><path d="M-15 -71q15 13 30 0l3 11q-18 12-36 0z" fill="#d42a48"/><path d="M5 -58l9 24-10 3-6-25z" fill="#b01f3b"/>',
+ shirt:'<path d="M-13 -72L0 -58L13 -72L17 -62L5 -52L0 -58L-5 -52L-17 -62z" fill="#fff" stroke="#0003"/><path d="M-3.5 -57h7l3 28-6.5 9-6.5-9z" fill="#2f6fc0"/><path d="M10 -44h12v13H10z" fill="#0000001c"/><path d="M13 -50v12M17 -51v12" stroke="#d42a48" stroke-width="2.6"/><path d="M-21 -40h11v15h-11z" fill="#fff" stroke="#0004"/><path d="M-18.5 -37h6v5h-6z" fill="#2b9a7e"/>',
+ tee:'<path d="M-10 -72q10 11 20 0" fill="none" stroke="#fff8" stroke-width="4"/><circle cx="0" cy="-38" r="9" fill="#ffffff55"/><path d="M-4 -38l3 4 6-8" stroke="#fff" stroke-width="3" fill="none"/>'}[s.k||'tee']);
+const TOR='M-31 0q-5-70 31-73 36 3 31 73-31 7-62 0z';
+const bust=s=>`<path d="M25 94q-1-26 35-27 36 1 35 27z" fill="${s.sh}" ${OL}/><g transform="translate(60 140)">${cloth(s)}</g><path d="M25 94q-1-26 35-27 36 1 35 27z" fill="url(#gs)"/>`;
+const DEFS='<defs><linearGradient id="gs"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a0010" stop-opacity=".32"/></linearGradient><radialGradient id="gf" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a1010" stop-opacity=".3"/></radialGradient></defs>';
+/* 六种人物 */
+const P={
+ pen:{c:'#ff8a7a',s:{sk:'#f0c096',sh:'#2b2b36',h:'slick',hc:'#1d1512',gl:1,k:'suit'},m:'mad',st:[98,35,20,40],a:'<g transform="rotate(24 92 62)"><path d="M88 30h9v40l-4.5 11-4.5-11z" fill="#d42a48" '+OL+'/><path d="M88 30h9v6h-9z" fill="#fff"/><path d="M90 74l2.5 7 2.5-7z" fill="#2a0d1a"/></g>',b:'excel',n:'boss'},
+ zen:{c:'#9fdcc0',s:{sk:'#d99a66',sh:'#2b9a7e',h:'bald',hc:'#8b857e',k:'tee'},m:'',shut:1,st:[40,99,70,60],a:'<ellipse cx="60" cy="6" rx="20" ry="4.5" fill="none" stroke="#ffd447" stroke-width="3.5"/><g transform="rotate(10 88 78)"><rect x="80" y="64" width="17" height="29" rx="3" fill="#1c2536" '+OL+'/><rect x="82.5" y="68" width="12" height="19" fill="#36c275"/><path d="M85 76l2.5 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></g>',b:'teh',n:'mega'},
+ excel:{c:'#a9c8f5',s:{sk:'#a9683c',sh:'#7a3fa0',h:'bob',hc:'#1b1210',gl:1,k:'shirt'},m:'',st:[75,60,45,15],a:'<path d="M34 25L63-14 84 25q-25-9-50 0z" fill="#1d7a46" '+OL+'/><path d="M28 27q32-13 63 0-32 7-63 0z" fill="#16603a" '+OL+'/><path d="M55 6l9 11M64 6L55 17" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>',b:'pen',n:'zen'},
+ teh:{c:'#f5c38a',s:{sk:'#b87743',sh:'#ff7a2f',h:'hat',hc:'#fff',k:'vest'},m:'',st:[55,80,100,50],a:'<g '+OL+'><path d="M78 58h20l-3 30H81z" fill="#c98a4a"/><path d="M78 58h20l-.8 8H78.8z" fill="#f3dcb4"/><path d="M98 64q9 2 7 10-2 6-9 6" fill="none" stroke-width="3.5"/></g>',b:'mega',n:'vanish'},
+ mega:{c:'#ffb02e',s:{sk:'#f3c79b',sh:'#c93a5b',h:'bun',hc:'#3b1c12',k:'turtle'},m:'mad',st:[80,8,55,45],a:'<g '+OL+'><path d="M72 62l8-3 19-15v36L80 69l-8-2z" fill="#d42a48"/><ellipse cx="99" cy="62" rx="4" ry="18" fill="#fff"/></g>',b:'zen',n:'pen'},
+ vanish:{c:'#c9b2f5',s:{sk:'#efb682',sh:'#3f8be0',h:'short',hc:'#23170f',k:'shirt'},m:'',st:[30,50,65,100],a:'<circle cx="34" cy="76" r="11" fill="#fff" '+OL+'/><path d="M34 76v6M34 76l4 4" stroke="#d42a48" stroke-width="2.6" stroke-linecap="round"/><path d="M84 34h14M88 43h13M84 52h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',b:'teh',n:'boss'}
+};
+const K=Object.keys(P),who=(k,a='')=>{const p=P[k];let h=head(p.s,p.m).replace('class="shut"',p.shut?'':'display="none"');if(p.shut)h=h.replace('class="open"','display="none"');return `<svg ${a} viewBox="18 -16 92 110" aria-hidden="true">${bust(p.s)}${h}${p.a}</svg>`};
+/* 每个答案：主要人物 +3，次要 +1，顺序三种语言相同 */
+const SC=[['pen','teh','zen','mega'],['excel','pen','vanish','zen'],['mega','vanish','teh','excel'],['vanish','excel','mega','zen'],['teh','pen','excel','vanish'],['mega','zen','teh','pen']];
+const SUB={pen:'excel',excel:'pen',zen:'vanish',vanish:'zen',teh:'zen',mega:'pen'};
+const L={
+zh:{h:'你是哪一种 QS？',d:'6 题，1 分钟，测出你在工地的隐藏身份。不是 QS 也可以玩。',nm:'你的花名（会写在卡片上，只留在你的手机）',ph:'例如：累累的QS',go:'开始测',q:'第 # 题，共 6 题',is:'的隐藏身份是',you:'你',save:'保存图片',share:'分享',wa:'发 WhatsApp',again:'再测一次',
+ hold:'手机上也可以长按图片保存，再发去 Instagram、小红书或 WhatsApp。',more:'测完了，火气还在？',g1:'去 QS 发泄馆骂一骂',g2:'去盖楼比赛',b:'最佳拍档',n:'天敌',boss:'老板',st:['砍价力','忍耐力','拉茶含量','下班速度'],weak:'弱点',foot:'你是哪一种？来测',msg:'我是「#」😂 你是哪一种 QS？1 分钟测出来：',err:'图片做不出来，可以截图。',
+ Q:[['Main Con 说：“一粒螺丝 RM 8,800，友情价。”你……',['拿出红笔，微笑','先请他喝杯茶，慢慢谈','已读，然后放下手机','全办公室都听到你的声音']],
+ ['桌上来了第 49 版图纸。你第一个动作是……',['打开 Excel，全部重算','找出他少画了什么，开始砍','看时间，明天再说','深呼吸，这是人生']],
+ ['开会时你通常是……',['讲话最大声的那个','算着几点可以走的那个','负责点饮料的那个','在电脑上做别的表格的那个']],
+ ['下午 5:29，老板走过来说：“有两分钟吗？”',['什么老板？我已经在停车场','没有，我的公式还在跑','“没有！！！”','微笑点头，灵魂已经离开']],
+ ['你的抽屉里最多的是……',['三合一饮料包','用到没水的红笔','写满公式的便利贴','年假申请表']],
+ ['客户说：“只是改一点点而已。”你心里……',['已经在喊了','平静得像一片湖','想着等下要吃什么','在算要加多少钱']]],
+ R:{pen:['红笔刺客','Main Con 看到你拿笔，自动减价 20%。你可以一边微笑，一边砍掉整层大理石。','别人称赞你的字很漂亮'],
+ zen:['已读不回大师','37 封“紧急”邮件，你只回一个“好”。你不是不急，你是看透了。','有人直接走到你桌前'],
+ excel:['Excel 魔法师','你的表格有 48 个工作页，只有你看得懂。你请假那天，公司停摆。','有人把总数直接打死'],
+ teh:['拉茶外交官','没有一杯拉茶解决不了的 VO。如果有，就两杯。全工地都是你的朋友。','少糖'],
+ mega:['会议室大喇叭','你不需要麦克风。你说“不可以”，隔壁工地也停工了。','自己的回音'],
+ vanish:['五点半消失侠','5:29 你还在座位上，5:30 只剩椅子在转。没有人看过你离开。','电梯坏掉']}},
+en:{h:'What kind of QS are you?',d:'Six silly questions, one minute, and your secret site identity. You don’t have to be a QS to play.',nm:'Your nickname (goes on your card, stays on your phone)',ph:'e.g. Tired QS',go:'Start',q:'Question # of 6',is:', your secret identity is',you:'You',save:'Save picture',share:'Share',wa:'Send on WhatsApp',again:'Try again',
+ hold:'On a phone you can also press and hold the picture to save it, then post it anywhere.',more:'Still angry after all that?',g1:'Shout in the QS Rage Room',g2:'Race to build a tower',b:'Best partner',n:'Natural enemy',boss:'The boss',st:['Price cutting','Patience','Teh tarik level','Going-home speed'],weak:'Weakness',foot:'Which one are you? Play at',msg:'I’m "#" 😂 What kind of QS are you? Find out in one minute:',err:'The picture could not be made. Take a screenshot instead.',
+ Q:[['The Main Con says: “One screw, RM 8,800. Friend price.” You...',['Take out your red pen and smile','Buy him a drink first and talk slowly','Read it, then put the phone down','Reply so loudly the whole office hears']],
+ ['Revision 49 lands on your desk. Your first move is...',['Open Excel and recalculate everything','Find what they missed and start cutting','Check the time. Tomorrow, then','Breathe. This is life']],
+ ['In meetings, you are usually the one who...',['Talks the loudest','Is counting the minutes to go home','Orders the drinks','Is secretly doing another spreadsheet']],
+ ['It’s 5:29pm. The boss walks over: “Got two minutes?”',['What boss? I’m already in the car park','No, my formula is still running','“NO!!!”','Smile and nod. Your soul has left']],
+ ['Your drawer is mostly full of...',['3-in-1 drink packets','Red pens with no ink left','Sticky notes with formulas','Leave application forms']],
+ ['The client says: “It’s just a small change.” Inside, you are...',['Already screaming','Calm like a lake','Thinking about your next meal','Working out how much to add']]],
+ R:{pen:['The Red Pen Assassin','Main Cons drop their price by 20% when you reach for a pen. You can smile while cutting a whole floor of marble.','Someone praising your handwriting'],
+ zen:['The Seen-Zone Zen Master','37 “urgent” emails, and you reply with one “ok”. You’re not slow. You have seen through it all.','People who walk to your desk'],
+ excel:['The Excel Wizard','Your file has 48 tabs and only you understand it. The day you take leave, the company stops.','Someone typing over the total'],
+ teh:['The Teh Tarik Diplomat','There is no VO that one teh tarik can’t solve. If there is, order two. Everyone on site is your friend.','Less sugar'],
+ mega:['The Meeting Room Megaphone','You don’t need a microphone. When you say “no”, the site next door stops work too.','Your own echo'],
+ vanish:['The 5:30 Vanisher','At 5:29 you’re at your desk. At 5:30 only the chair is spinning. Nobody has ever seen you leave.','A broken lift']}},
+ms:{h:'Anda QS jenis apa?',d:'6 soalan, 1 minit, terus tahu identiti rahsia anda di tapak. Bukan QS pun boleh main.',nm:'Nama samaran (ditulis pada kad, kekal dalam telefon anda)',ph:'cth. QS Penat',go:'Mula',q:'Soalan # daripada 6',is:', identiti rahsia anda ialah',you:'Anda',save:'Simpan gambar',share:'Kongsi',wa:'Hantar WhatsApp',again:'Cuba lagi',
+ hold:'Di telefon, tekan lama pada gambar untuk simpan, kemudian kongsi di mana-mana.',more:'Masih geram?',g1:'Jerit di Bilik Lepas Geram',g2:'Lumba bina menara',b:'Rakan terbaik',n:'Musuh semula jadi',boss:'Bos',st:['Kuasa potong harga','Kesabaran','Tahap teh tarik','Kelajuan balik'],weak:'Kelemahan',foot:'Anda jenis apa? Main di',msg:'Saya "#" 😂 Anda QS jenis apa? Satu minit je:',err:'Gambar tak dapat dibuat. Ambil screenshot ya.',
+ Q:[['Main Con kata: “Satu skru RM 8,800. Harga kawan.” Anda...',['Keluarkan pen merah, senyum','Belanja minum dulu, bincang perlahan-lahan','Baca, lepas tu letak telefon','Jawab sampai satu ofis dengar']],
+ ['Lukisan Rev 49 sampai di meja. Langkah pertama...',['Buka Excel, kira semula semua','Cari apa yang tertinggal, mula potong','Tengok jam. Esoklah','Tarik nafas. Inilah kehidupan']],
+ ['Dalam mesyuarat, anda selalunya...',['Yang paling kuat bercakap','Yang kira berapa minit lagi nak balik','Yang order minuman','Yang buat spreadsheet lain diam-diam']],
+ ['Pukul 5:29, bos datang: “Ada dua minit?”',['Bos mana? Saya dah di parking','Tak, formula saya tengah jalan','“TAK ADA!!!”','Senyum dan angguk. Roh dah pergi']],
+ ['Laci anda paling banyak ada...',['Paket minuman 3 dalam 1','Pen merah yang dah habis dakwat','Sticky note penuh formula','Borang cuti']],
+ ['Client kata: “Tukar sikit je.” Dalam hati anda...',['Dah menjerit','Tenang macam tasik','Fikir nak makan apa nanti','Kira berapa nak tambah']]],
+ R:{pen:['Pembunuh Pen Merah','Bila anda capai pen, Main Con terus turunkan harga 20%. Anda boleh senyum sambil potong marmar satu tingkat.','Orang puji tulisan anda cantik'],
+ zen:['Mahaguru Seen Je','37 e-mel “urgent”, anda balas satu “ok”. Anda bukan lambat. Anda dah faham erti hidup.','Orang yang datang terus ke meja'],
+ excel:['Ahli Sihir Excel','Fail anda ada 48 tab dan anda seorang je faham. Hari anda cuti, syarikat berhenti.','Orang taip jumlah secara manual'],
+ teh:['Diplomat Teh Tarik','Tiada VO yang segelas teh tarik tak boleh selesaikan. Kalau ada, order dua. Satu tapak kawan anda.','Kurang manis'],
+ mega:['Pembesar Suara Mesyuarat','Anda tak perlukan mikrofon. Bila anda kata “tak boleh”, tapak sebelah pun berhenti kerja.','Gema sendiri'],
+ vanish:['Hero Hilang 5:30','Pukul 5:29 anda di meja. Pukul 5:30 tinggal kerusi berpusing. Tak pernah ada yang nampak anda balik.','Lif rosak']}}
+};
+let lang='en',at=-1,got=[],nick='',res='';
+try{const s=localStorage.getItem('qs-lang'),n=navigator.languages||[navigator.language];lang=L[s]?s:n.some(x=>/^zh/i.test(x))?'zh':/^(ms|id)/i.test(n[0])?'ms':'en';nick=localStorage.getItem('qs-nick')||''}catch(e){lang='en'}
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),t=()=>L[lang],SITE=location.host&&location.protocol!=='file:'?location.host+'/quiz':'qs-faxieguan.onrender.com/quiz';
+function draw(){
+  document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.title=t().h;for(const b of $('lg').children)b.setAttribute('aria-pressed',b.dataset.l===lang);
+  document.body.style.setProperty('--bg',at>=6?P[res].c:['#ffd447','#a9c8f5','#ffb7a5','#9fdcc0','#c9b2f5','#f5c38a','#ffd447'][at+1]);
+  const A=$('app'),x=t();
+  if(at<0){A.innerHTML=`<h1>${x.h}</h1><p>${x.d}</p><div id="line">${K.map(k=>`<div>${who(k)}</div>`).join('')}</div><form id="f"><label for="nick">${x.nm}</label><input id="nick" maxlength="12" autocomplete="off" placeholder="${x.ph}"><button class="go">${x.go}</button></form>`;
+    $('nick').value=nick;$('f').onsubmit=e=>{e.preventDefault();nick=$('nick').value.trim();try{localStorage.setItem('qs-nick',nick)}catch(_){}at=0;got=[];draw();scrollTo(0,0)}}
+  else if(at<6){const[q,a]=x.Q[at];A.innerHTML=`<div class="prog">${[0,1,2,3,4,5].map(i=>`<i class="${i<=at?'on':''}"></i>`).join('')}</div><p>${x.q.replace('#',at+1)}</p><h2 tabindex="-1" id="qh">${q}</h2><div class="ans">${a.map((s,i)=>`<button data-i="${i}">${s}</button>`).join('')}</div>`;
+    A.querySelector('.ans').onclick=e=>{const b=e.target.closest('button');if(!b)return;got[at]=+b.dataset.i;at++;if(at===6)score();draw();scrollTo(0,0);const h=$('qh');if(h)h.focus({preventScroll:true})}}
+  else result();
+}
+function score(){const n={};got.forEach((a,q)=>{const k=SC[q][a];n[k]=(n[k]||0)+3+q*.01;n[SUB[k]]=(n[SUB[k]]||0)+1});res=K.slice().sort((a,b)=>(n[b]||0)-(n[a]||0))[0]}
+/* 卡片：SVG 转 PNG */
+const mc=document.createElement('canvas').getContext('2d'),FF='"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+function wrap(s,w,z,wt){mc.font=`${wt} ${z}px ${FF}`;const out=[];let l='';for(const p of s.match(/[\u3000-\u9fff\uff00-\uffef“”]|[^\s\u3000-\u9fff\uff00-\uffef“”]+\s*|\s+/g)){if(l&&mc.measureText((l+p).trimEnd()).width>w&&!/^[，。！？、：”]/.test(p)){out.push(l.trim());l=''}l+=p}if(l.trim())out.push(l.trim());return out}
+const tx=(s,x,y,z,c='#2b1020',wt=800,an='middle',ex='')=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="${wt}" fill="${c}" text-anchor="${an}" ${ex}>${esc(s)}</text>`;
+function cardSVG(k){
+  const p=P[k],x=t(),[n,d,w]=x.R[k];let z=92;while(wrap(n,940,z,800).length>1&&z>58)z-=4;const top=nick?nick+(lang==='zh'?' ':'')+x.is:x.you+x.is;
+  const D=wrap(d,900,35,500),W=wrap(`${x.weak}${lang==='zh'?'：':': '}${w}`,900,33,800);let y=878;
+  const body=D.map(l=>tx(l,540,(y+=49)-49,35,'#2b1020',500)).join('')+W.map(l=>tx(l,540,(y+=46)-34,33,'#a01a36')).join('');y+=6;
+  const nm=q=>q==='boss'?x.boss:x.R[q][0],bar=x.st.map((s,i)=>{const cx=84+(i%2)*474,cy=y+16+(i>>1)*70;return tx(s,cx,cy,26,'#2b1020',800,'start')+tx(p.st[i]+'%',cx+436,cy,26,'#2b1020',800,'end')+`<rect x="${cx}" y="${cy+12}" width="436" height="20" rx="10" fill="#0000001c"/><rect x="${cx}" y="${cy+12}" width="${436*p.st[i]/100}" height="20" rx="10" fill="#d42a48"/>`}).join('');
+  const rays=Array.from({length:14},(_,i)=>{const a=i*Math.PI/7;return `<path d="M540 470L${540+1700*Math.cos(a)} ${470+1700*Math.sin(a)}L${540+1700*Math.cos(a+.22)} ${470+1700*Math.sin(a+.22)}z"/>`}).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family='${FF.replace(/"/g,'&quot;')}'>${DEFS}<rect width="1080" height="1440" fill="${p.c}"/><g fill="#ffffff55">${rays}</g>
+   ${tx(top,540,92,40)}${who(k,'x="225" y="212" width="630" height="600"')}
+   <text x="540" y="${196}" font-size="${z}" font-weight="800" text-anchor="middle" fill="#fff" stroke="#2b1020" stroke-width="${z*.19}" stroke-linejoin="round" paint-order="stroke">${esc(n)}</text>
+   <rect x="40" y="800" width="1000" height="536" rx="36" fill="#fffaf0" stroke="#2b1020" stroke-width="8"/>${body}${bar}
+   ${[[x.b,p.b],[x.n,p.n]].map(([l,q],i)=>tx(l+(lang==='zh'?'：':': ')+nm(q),540,1250+i*48,33)).join('')}
+   ${tx(x.foot+' '+SITE,540,1396,34)}<rect x="6" y="6" width="1068" height="1428" fill="none" stroke="#2b1020" stroke-width="12"/></svg>`;
+}
+let blob=null;
+function result(){
+  const x=t(),A=$('app'),name=x.R[res][0],text=x.msg.replace('#',name)+' https://'+SITE,box=document.createElement('div');box.innerHTML=cardSVG(res);const svg=new XMLSerializer().serializeToString(box.firstElementChild);blob=null;
+  A.innerHTML=`<img id="card" alt="${esc(name)}"><div class="acts"><button class="go" id="sh">${x.share}</button><button id="sv">${x.save}</button><a class="btn" id="wa" target="_blank" rel="noopener">${x.wa}</a></div><p id="nt" style="text-align:center">${x.hold}</p><div class="more"><button id="ag">${x.again}</button><p><b>${x.more}</b></p><div class="acts"><a class="btn" href="/">${x.g1}</a><a class="btn" href="/siap">${x.g2}</a></div></div>`;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(text);
+  const u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),im=new Image();$('card').src=u;
+  im.onload=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1440;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>{if(!b||!$('card'))return;blob=b;$('card').src=URL.createObjectURL(b)},'image/png')};im.onerror=()=>{$('nt').textContent=x.err};im.src=u;
+  const save=()=>{if(!blob){$('nt').textContent=x.err;return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-qs-type.png';a.click()};$('sv').onclick=save;
+  $('sh').onclick=async()=>{const f=blob&&new File([blob],'my-qs-type.png',{type:'image/png'});try{if(f&&navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text});else if(navigator.share)await navigator.share({text});else save()}catch(e){if(e.name!=='AbortError')save()}};
+  $('ag').onclick=()=>{at=-1;draw();scrollTo(0,0)};
+}
+$('lg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if($('nick'))nick=$('nick').value.trim();lang=b.dataset.l;try{localStorage.setItem('qs-lang',lang)}catch(_){}draw()};
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+DEFS+'</svg>');draw();
+}
+</script>
+</body>
+</html>
