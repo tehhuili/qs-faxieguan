@@ -9,8 +9,8 @@ const ROOM_MAX = 30, CONN_MAX = 600, IP_MAX = 40, HITS_PER_SEC = 12, LINES = 13;
 const BLOCK = ['fuck', 'shit', 'bitch', 'cunt', 'nigg', 'puki', 'babi', 'lancau', 'sohai', 'pukimak', '傻逼', '操你', '妈的', '他妈', '仆街', '婊', '强奸', '习近平'];
 
 const load = f => fs.readFileSync(path.join(__dirname, f));
-const zh = load('index.html'), en = load('en.html'), ms = load('ms.html');
-const PAGES = { '/': zh, '/index.html': zh, '/en': en, '/en/': en, '/ms': ms, '/ms/': ms };
+const zh = load('index.html'), en = load('en.html'), ms = load('ms.html'), siapPage = load('siap.html');
+const PAGES = { '/': zh, '/index.html': zh, '/en': en, '/en/': en, '/ms': ms, '/ms/': ms, '/siap': siapPage, '/siap/': siapPage };
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
@@ -19,7 +19,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' });
   res.end(page);
 });
-const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 256 });
+const wss = new WebSocketServer({ noServer: true, maxPayload: 256 });
 
 const people = new Map(), rooms = new Map(), ips = new Map();
 let nextId = 1, total = 0, team = { q: 0, c: 0 }, lobbyDirty = true;
@@ -94,4 +94,12 @@ let lastTotal = 0;
 setInterval(() => { for (const p of people.values()) p.msgs = 0; if (lobbyDirty || total !== lastTotal) { lobbyDirty = false; lastTotal = total; const s = lobby(); for (const p of people.values()) if (p.name && !p.room) send(p, s); } }, 1000);
 setInterval(() => { for (const p of people.values()) { if (!p.alive) { p.ws.terminate(); continue; } p.alive = false; p.ws.ping(); } }, 25000);
 
+// 两个游戏各有自己的连线口
+const takeIp = req => { const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim(); if ((ips.get(ip) || 0) >= IP_MAX) return null; ips.set(ip, (ips.get(ip) || 0) + 1); return () => { const c = ips.get(ip) - 1; c > 0 ? ips.set(ip, c) : ips.delete(ip); }; };
+const siap = require('./siap-server')({ cleanName, takeIp });
+server.on('upgrade', (req, socket, head) => {
+  const w = { '/ws': wss, '/siap-ws': siap }[req.url.split('?')[0]];
+  if (!w) return socket.destroy();
+  w.handleUpgrade(req, socket, head, ws => w.emit('connection', ws, req));
+});
 server.listen(process.env.PORT || 3000, () => console.log('QS 发泄馆 已开门 port ' + (process.env.PORT || 3000)));
