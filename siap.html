@@ -170,7 +170,7 @@ const sway=y=>calm?0:g.amp*Math.sin(t*1.5)*Math.pow(Math.min(1,y/Math.max(FH*4,t
 
 function newLoad(){
   let i;do i=Math.floor(Math.random()*ROOMS.length);while(i===lastRoom);lastRoom=i;
-  g.load={k:i,w:ROOMS[i].w*(g.mod==='narrow'?.75:1),fall:false,x:0,y:0,v:0};
+  g.load={k:i,w:ROOMS[i].w*(g.mod==='narrow'?.75:1),fall:false,x:g.lx,y:GY+cam-loadSY,v:0};
 }
 function say(s){$('line').textContent=s}
 
