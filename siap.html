@@ -62,7 +62,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .race #mod{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
 #rf label{font-weight:700;display:block;margin:14px 0 5px}#rf input{font:700 17px Barlow,sans-serif;width:100%;min-height:46px;border:3px solid var(--ink);border-radius:10px;padding:8px 14px;background:#fff;color:var(--ink)}#rf input:focus{outline:3px solid var(--hi)}#rf .row{margin-top:12px}.sm{font-size:15px}
 #steps{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-top:18px}#steps div{flex:1;max-width:140px;text-align:center;font-weight:700;overflow-wrap:anywhere}#steps i{display:grid;place-items:center;font:400 30px "Bowlby One",Impact,sans-serif;border-radius:10px 10px 0 0;margin-top:6px;color:var(--ink);background:#d9d2c0}#steps .p1 i{background:var(--pink);height:120px}#steps .p2 i{height:84px}#steps .p3 i{height:58px;background:#f0a27a}#steps svg{width:44px;height:34px}
-@media(max-width:640px){#board{top:auto;bottom:92px;right:8px;width:132px;padding:6px 8px;font-size:13px}#board li:nth-child(n+5):not(.you),#board p{display:none}.race #mod{top:auto;bottom:92px;left:8px;transform:none;font-size:13px}}
+@media(max-width:640px){#board{top:auto;bottom:92px;right:8px;width:132px;padding:6px 8px;font-size:13px}#board ol,#board p{display:none}#board{width:auto}#board>b{margin:0}.race #mod{top:auto;bottom:92px;left:8px;transform:none;font-size:13px}}
 .card{position:absolute;inset:0;margin:auto;height:max-content;max-height:calc(100% - 20px);overflow:auto;width:min(500px,calc(100% - 28px));background:var(--paper);border-radius:18px;padding:26px 28px;box-shadow:0 10px 0 #16283a55;outline:0}
 @media(min-width:900px){#start{margin-left:4vw}}
 .card h2{font-size:clamp(28px,5vw,42px)}
@@ -90,7 +90,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
     <p><b>Press Space or click</b> to drop each floor. Line it up with the one below. You get three chances.</p>
     <p><b>Combo:</b> perfect drops build it up to x5 pay. A close drop keeps it alive, a bad one ends it. Every 5th combo gives back a chance, and three perfects in a row straightens the tower.</p>
     <form id="rf"><label for="nick">Your nickname</label><input id="nick" maxlength="10" autocomplete="off" placeholder="e.g. Crane Boss"><div class="row"><button>Race with everyone</button><button class="alt" type="button" id="go">Build alone</button></div></form>
-    <p class="sm"><b>Race:</b> two-minute rounds, tallest tower wins. Every 5th combo sends a silly variation to the tallest rival. Other players see only your nickname and score, so please don't use your real name.</p>
+    <p class="sm"><b>Race:</b> two-minute rounds, tallest tower wins. You see your rivals' towers grow live beside yours. Every 5th combo sends a silly variation to the tallest rival. Other players see only your nickname, tower and score, so please don't use your real name.</p>
     <p id="best"></p>
   </section>
 
@@ -305,30 +305,31 @@ function hud(){
 }
 
 /* ---------- race: nickname, storeys and combo only, no chat ---------- */
-const race={on:false,ws:null,id:0,name:'',ph:'play',until:0,p:[],last:'',wait:1000,rec:null,no:1,timer:0};
+const race={on:false,ws:null,id:0,name:'',ph:'play',until:0,p:[],last:'',wait:1000,rec:null,no:1,timer:0,tw:new Map(),slot:[],at:0};
 const HUE=['#ff7420','#2fbf71','#5fe0ff','#ff5fa2','#b48cff','#ff4d6d','#f5f0e0','#9fe870','#ffb02e','#66a3ff'],hue=i=>HUE[i*7%HUE.length];
 const helmet=c=>`<svg viewBox="0 0 26 20" aria-hidden="true"><path d="M4 15q0-12 9-12t9 12z" fill="${c}"/><rect x="1" y="14" width="24" height="4" rx="2" fill="${c}"/></svg>`;
 const tell=m=>{if(race.ws&&race.ws.readyState===1)race.ws.send(JSON.stringify(m))};
 function join(){
   race.on=true;document.body.classList.add('race');$('leave').hidden=false;clearTimeout(race.timer);
   let w;try{if(location.protocol==='file:')throw 0;w=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/siap-ws')}catch(e){return alone()}
-  race.ws=w;w.onopen=()=>{race.wait=1000;race.last='';tell({t:'in',n:race.name})};
+  race.ws=w;w.onopen=()=>{race.tw.clear();race.wait=1000;race.last='';tell({t:'in',n:race.name})};
   w.onclose=()=>{if(race.ws!==w||!race.on)return;race.p=[];board();if(g.mode==='start')alone();else{$('bt').textContent='Reconnecting...';race.timer=setTimeout(join,race.wait);race.wait=Math.min(15000,race.wait*1.8)}};
   w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
     if(m.t==='me'){race.id=m.id;race.name=m.n}
-    else if(m.t==='site'){race.ph=m.ph;race.until=Date.now()+m.ms;race.p=m.p.map(([id,n,f,b,c])=>({id,n,f,b,c}));race.rec=m.rec;race.no=m.no;
+    else if(m.t==='site'){race.ph=m.ph;race.until=Date.now()+m.ms;race.p=m.p.map(([id,n,f,b,c])=>({id,n,f,b,c}));race.rec=m.rec;race.no=m.no;for(const id of race.tw.keys())if(!race.p.some(p=>p.id===id))race.tw.delete(id);
       if(g.mode==='start'){if(m.ph==='play')begin();else podium([])}board()}
-    else if(m.t==='go'){race.ph='play';race.until=Date.now()+m.ms;begin();say('New round! Tallest tower in two minutes. Go go go!')}
+    else if(m.t==='tw')rival(m);
+    else if(m.t==='go'){race.tw.clear();race.ph='play';race.until=Date.now()+m.ms;begin();say('New round! Tallest tower in two minutes. Go go go!')}
     else if(m.t==='end')podium(m.top);
     else if(m.t==='hit'){if((g.mode==='play'||g.mode==='vo')&&!g.mod){g.mod=m.m;g.modLeft=3;g.gift=true;g.wd=Math.random()<.5?-1:1;say(`${m.n} sent you a variation: ${VOS.find(v=>v.m===m.m).t}! Three floors. No extra pay.`);snd(220,.4,'sawtooth',90,.1);steady();hud()}}
     else if(m.t==='sent')float(`Variation sent to ${m.n}`,0,topY()+230,'#5fe0ff')};
 }
 function alone(){leaveRace();say('Could not join the race. You can still build alone.')}
-function leaveRace(){race.on=false;tell({t:'out'});const w=race.ws;race.ws=null;if(w)w.close();clearTimeout(race.timer);race.p=[];document.body.classList.remove('race');$('leave').hidden=$('board').hidden=$('rb').hidden=true;g=fresh();demo();hide();show('start')}
+function leaveRace(){race.on=false;tell({t:'out'});const w=race.ws;race.ws=null;race.tw.clear();race.slot=[];if(w)w.close();clearTimeout(race.timer);race.p=[];document.body.classList.remove('race');$('leave').hidden=$('board').hidden=$('rb').hidden=true;g=fresh();demo();hide();show('start')}
 function board(){
   $('board').hidden=$('rb').hidden=!race.on;if(!race.on)return;
   const me=race.p.findIndex(p=>p.id===race.id);
-  $('bt').textContent=race.p.length>1?`Site ${race.no}: ${race.p.length} builders`:'Waiting for rivals';
+  $('bt').textContent=race.p.length>1&&me>=0?`You are ${me+1}${['st','nd','rd'][me]||'th'} of ${race.p.length}`:'Waiting for rivals';
   const L=$('bl');L.textContent='';race.p.forEach((p,i)=>{if(i>5&&i!==me)return;const l=document.createElement('li');l.className=i===me?'you':'';l.innerHTML=helmet(hue(p.id));const a=document.createElement('span');a.textContent=`${i+1}. ${p.n}`;const b=document.createElement('b');b.textContent=p.b;l.append(a,b);L.append(l)});
   $('br').textContent=race.rec&&race.rec[1]?`Record: ${race.rec[0]}, ${race.rec[1]}`:'';
 }
@@ -342,11 +343,51 @@ function clock(){
   if(!race.on)return;const s=Math.max(0,Math.ceil((race.until-Date.now())/1000)),t=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   $('rb').firstChild.textContent=race.ph==='play'?'Round ends':'Next round';$('rt').textContent=t;if(g.mode==='wait')$('pw').textContent=`Next round in ${s} second${s===1?'':'s'}. ${race.p.length<2?'Send this page to a friend, it is more fun with rivals.':'Stay here, you will start together.'}`;
 }
-setInterval(()=>{clock();if(!race.on||race.ph!=='play')return;const live=['play','vo','tea'].includes(g.mode),f=live?g.b.length:0,k=f+'|'+g.combo+'|'+g.money;if(k!==race.last){race.last=k;tell({t:'s',f,c:g.combo,m:g.money})}},300);
-function flags(ox,sy){ // rivals' heights, drawn beside your tower
-  if(!race.on)return;let n=0;for(const p of race.p){if(p.id===race.id||!p.f)continue;const y=sy(p.f*FH);if(y<120||y>690){continue}
-    x.globalAlpha=.75;x.setLineDash([10,8]);LN(hue(p.id),3,0,y,W,y);x.setLineDash([]);x.globalAlpha=1;
-    const s=`${p.n} ${p.f}`;x.font='700 16px Barlow,sans-serif';const w=x.measureText(s).width+40,a=12+(n++%2)*130;RR(a,y-25,w,24,6,'#16283a');x.fillStyle=hue(p.id);x.beginPath();x.arc(a+17,y-9,8,Math.PI,0);x.fill();R(a+7,y-10,20,3,hue(p.id));x.fillStyle='#fff';x.fillText(s,a+32,y-7)}
+setInterval(()=>{clock();if(!race.on||race.ph!=='play')return;const live=['play','vo','tea'].includes(g.mode),f=live?g.b.length:0,b=live?g.b.slice(-12).flatMap(o=>[o.k+(o.w<ROOMS[o.k].w?10:0),Math.round(o.x)]):[],k=[f,g.combo,g.money,b].join('|');if(k!==race.last){race.last=k;tell({t:'s',f,c:g.combo,m:g.money,b})}},300);
+/* rivals' towers, live: they stand beside yours at their true height */
+function seat(){ // where the neighbours stand
+  const h=W/2;return h>=455?{z:1,at:h>=595?[-385,385,-545,545]:[-385,385]}:{z:.62,at:[-(h-52),h-52]};
+}
+function rival(m){
+  let o=race.tw.get(m.id);if(!o)race.tw.set(m.id,o={b:[],cx:0,amp:0});
+  const was=o.b.length,base=m.f-m.b.length/2,N=[];for(let i=0;i<m.b.length;i+=2){const k=m.b[i]%10;N.push({k,w:ROOMS[k].w*(m.b[i]>9?.75:1),x:m.b[i+1],dy:0,v:0})}
+  const s=seat(),q=race.slot.indexOf(m.id),sx=s.at[q];
+  if(m.f<was&&sx!==undefined)o.b.slice(m.f).slice(-10).forEach((f,i,a)=>tumble({k:f.k,w:f.w*s.z,x:sx+(f.x-o.cx)*s.z,y:(was-a.length+i)*FH},f.x<o.cx?-1:1));
+  const shift=N.length&&o.b[base]?N[0].x-o.b[base].x:0,low=[];
+  for(let i=0;i<base;i++){const f=o.b[i];low.push(f?{...f,x:f.x+shift}:{k:i*5%9,w:ROOMS[i*5%9].w,x:N[0]?N[0].x:0,dy:0,v:0})}
+  N.forEach((f,i)=>{const e=o.b[base+i];if(e){f.dy=e.dy;f.v=e.v}else if(was&&base+i>=was||m.f===1)f.dy=230});
+  o.b=low.concat(N);
+}
+function rivals(ox,sy){
+  if(!race.on)return;
+  const now=performance.now(),d=Math.min(.05,(now-race.at)/1000);race.at=now;
+  const s=seat(),L=race.p.filter(p=>p.id!==race.id).slice(0,s.at.length),ids=L.map(p=>p.id);
+  // everyone keeps the same place while they stay near the top
+  race.slot.length=s.at.length;for(let i=0;i<s.at.length;i++)if(!ids.includes(race.slot[i]))race.slot[i]=0;
+  for(const id of ids)if(!race.slot.includes(id))race.slot[race.slot.indexOf(0)]=id;
+  const tags=[];
+  race.slot.forEach((id,q)=>{
+    if(!id)return;const p=L.find(p=>p.id===id),o=race.tw.get(id)||{b:[],cx:0,amp:0},n=o.b.length,top=n*FH,bx=ox+s.at[q],z=s.z;
+    let off=0;for(let i=Math.max(1,n-12);i<n;i++)off+=Math.abs(o.b[i].x-o.b[i-1].x);
+    o.amp=lerp(o.amp,Math.min(30,n*.55+(n>1?off/Math.min(12,n-1)*.45:0)),.03);o.cx=lerp(o.cx,n?o.b[n-1].x*.8:0,1-Math.exp(-d*3));
+    const sw=y=>calm?0:o.amp*Math.sin(t*1.5+id)*Math.pow(Math.min(1,y/Math.max(FH*4,top)),1.6);
+    if(z===1||!n)R(bx-95*z,sy(0)-4,190*z,16,'#c9c4b8');
+    o.b.forEach((f,i)=>{if(f.dy>0){f.v+=1500*d;f.dy-=f.v*d;if(f.dy<=0){f.dy=f.v=0;puff(s.at[q],i*FH,5)}}const y=sy(i*FH+f.dy);if(y>-20&&y<860)floor({k:f.k,w:f.w*z},bx+(f.x-o.cx+sw(i*FH+FH/2))*z,y)});
+    const u=o.b[n-1],settled=u&&u.dy?n-1:n,ty=sy(settled*FH),tx=bx+(u?u.x-o.cx+sw(top):0)*z;
+    if(ty>90&&ty<780)guy(tx-(u?u.w*z/2-16:0),ty,hue(id),'#fff',p.c>1&&Math.sin(t*9+id)>0);
+    tags.push([p,n,tx,ty]);
+  });
+  return tags;
+}
+function nameTags(tags){
+  if(!tags)return;const mine=g.b.length;
+  for(const[p,n,tx,ty]of tags){
+    const hi=W>=910?335:250,up=ty<hi,dn=ty>640,y=up?hi+18:dn?590:ty-44,s=(up?'\u25B2 ':dn?'\u25BC ':'')+`${p.n}  ${n}`;
+    x.font='700 17px Barlow,sans-serif';const w=x.measureText(s).width+(up||dn?16:40),a=Math.max(4,Math.min(W-w-4,tx-w/2));
+    RR(a,y-25,w,27,7,'#16283a');x.lineWidth=2.5;x.strokeStyle=hue(p.id);x.stroke();
+    if(!up&&!dn){x.fillStyle=hue(p.id);x.beginPath();x.arc(a+17,y-8,8,Math.PI,0);x.fill();R(a+7,y-9,20,3,hue(p.id))}
+    x.fillStyle=n>mine?'#ffd23f':'#fff';x.fillText(s,a+(up||dn?8:32),y-6);
+  }
 }
 
 /* ---------- drawing ---------- */
@@ -470,14 +511,15 @@ function draw(){
   x.save();x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
   ground();
   const ox=W/2-camX,sy=y=>GY-y+cam;
+  const tags=rivals(ox,sy);
   g.b.forEach((o,i)=>{const s=sy(i*FH);if(s>-20&&s<860)floor(o,ox+o.x+sway(i*FH+FH/2),s)});
   if(g.b.length){const o=g.b[g.b.length-1],yy=topY(),s=ox+o.x+sway(yy);guy(s-o.w/2+18,sy(yy),'#ff7420','#fff',g.streak>0&&Math.sin(t*9)>0)}
-  flags(ox,sy);
   for(const o of debris)floor(o,ox+o.x,sy(o.y),o.a);
   for(const p of puffs){x.globalAlpha=Math.max(0,p.a)*.7;C(ox+p.x,sy(p.y),p.r,'#f3e6cf')}x.globalAlpha=1;
   if(g.load&&g.load.fall)floor(g.load,ox+g.load.x,sy(g.load.y));
   x.restore();
   if(g.mod==='wind'&&!calm)for(let i=0;i<14;i++){const a=((i*173+t*420)%(W+160))-80,b=110+i*41%470;LN('#ffffff99',2.5,g.wd>0?a:W-a,b,(g.wd>0?a:W-a)+g.wd*46,b)}
+  if(race.on)nameTags(tags);
   crane();
   const L=g.load&&!g.load.fall?g.load:null,bx=hookAt(W/2+(g.rx||0),g.ang||0,L);
   if(L){if(g.combo>=2){const m=mult();x.save();x.shadowColor=m>=5?'#fff':'#ffd23f';x.shadowBlur=(14+m*7)*S;x.fillStyle=m>=5?'#ff7420':'#ffd23f';x.fillRect(bx-L.w/2-6,loadSY-FH-5,L.w+12,FH+9);x.restore()}floor(L,bx,loadSY)}
