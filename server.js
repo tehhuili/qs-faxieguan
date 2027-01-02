@@ -9,11 +9,13 @@ const ROOM_MAX = 30, CONN_MAX = 600, IP_MAX = 40, HITS_PER_SEC = 12, LINES = 13;
 const BLOCK = ['fuck', 'shit', 'bitch', 'cunt', 'nigg', 'puki', 'babi', 'lancau', 'sohai', 'pukimak', '傻逼', '操你', '妈的', '他妈', '仆街', '婊', '强奸', '习近平'];
 
 const load = f => fs.readFileSync(path.join(__dirname, f));
-const zh = load('index.html'), en = load('en.html'), ms = load('ms.html'), siapPage = load('siap.html'), quiz = load('quiz.html');
-const PAGES = { '/': zh, '/index.html': zh, '/en': en, '/en/': en, '/ms': ms, '/ms/': ms, '/siap': siapPage, '/siap/': siapPage, '/quiz': quiz, '/quiz/': quiz };
+const zh = load('index.html'), en = load('en.html'), ms = load('ms.html'), siapPage = load('siap.html'), quiz = load('quiz.html'), lugePage = load('luge.html');
+const PAGES = { '/': zh, '/index.html': zh, '/en': en, '/en/': en, '/ms': ms, '/ms/': ms, '/siap': siapPage, '/siap/': siapPage, '/quiz': quiz, '/quiz/': quiz, '/luge': lugePage, '/luge/': lugePage };
+const lugeJs = fs.readFileSync(path.join(__dirname, 'luge.js')), lugeZ = require('zlib').gzipSync(lugeJs, { level: 9 });
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
+  if (url === '/luge.js') { const z = /\bgzip\b/.test(req.headers['accept-encoding'] || ''); res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=31536000, immutable', vary: 'accept-encoding', ...(z && { 'content-encoding': 'gzip' }) }); return res.end(z ? lugeZ : lugeJs); }
   const page = Object.hasOwn(PAGES, url) && PAGES[url];
   if (!page) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' });
@@ -97,8 +99,9 @@ setInterval(() => { for (const p of people.values()) { if (!p.alive) { p.ws.term
 // 两个游戏各有自己的连线口
 const takeIp = req => { const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim(); if ((ips.get(ip) || 0) >= IP_MAX) return null; ips.set(ip, (ips.get(ip) || 0) + 1); return () => { const c = ips.get(ip) - 1; c > 0 ? ips.set(ip, c) : ips.delete(ip); }; };
 const siap = require('./siap-server')({ cleanName, takeIp });
+const luge = require('./luge-server')({ cleanName, takeIp });
 server.on('upgrade', (req, socket, head) => {
-  const w = { '/ws': wss, '/siap-ws': siap }[req.url.split('?')[0]];
+  const w = { '/ws': wss, '/siap-ws': siap, '/luge-ws': luge }[req.url.split('?')[0]];
   if (!w) return socket.destroy();
   w.handleUpgrade(req, socket, head, ws => w.emit('connection', ws, req));
 });

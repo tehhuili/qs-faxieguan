@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Turun, Boss! Downhill cart race</title>
+<meta name="description" content="Race downhill carts with other people live. Chickens included. Free, no download. 中文 / English / Melayu">
+<meta property="og:title" content="Turun, Boss! Downhill cart race">
+<meta property="og:description" content="Race downhill carts with other people live. Chickens included. Free, no download. 中文 / English / Melayu">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Noto+Sans:wght@500;800&family=Noto+Sans+SC:wght@500;800&display=swap">
+<style>
+:root{--ink:#14263a;--y:#ffd23f;--r:#e8413c;--c:#fff8ea;--d:"Bowlby One","Noto Sans SC","Noto Sans",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:#8fd0ea;overscroll-behavior:none}
+body{color-scheme:light;font:500 16px/1.45 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}[hidden]{display:none!important}
+button{font:800 16px/1.25 inherit;font-family:inherit;color:var(--ink);background:#fff;border:0;border-radius:12px;min-height:48px;padding:10px 18px;cursor:pointer;box-shadow:0 4px 0 #0004}button:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}button:focus-visible,input:focus-visible{outline:4px solid #2b7de0;outline-offset:2px}
+.go{background:var(--r);color:#fff;font-size:19px;padding:13px 26px}
+#hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 0 #0007,0 0 10px #0005}
+#rank{position:absolute;left:max(16px,env(safe-area-inset-left));top:12px;font:400 54px/1 var(--d)}#rank small{font-size:24px}
+#tm{position:absolute;right:max(16px,env(safe-area-inset-right));top:12px;text-align:right;font:400 26px/1.1 var(--d);font-variant-numeric:tabular-nums}#tm span{display:block;font:800 13px/1.3 "Noto Sans",sans-serif}
+#kmh{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:22px;text-align:right;font:400 46px/1 var(--d)}#kmh small{font-size:16px}
+#bar{position:absolute;left:50%;top:24px;width:min(38vw,440px);height:10px;margin-left:calc(min(38vw,440px)/-2);background:#0005;border-radius:5px;border:2px solid #fff}#bar i{position:absolute;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;border:2px solid #fff}#bar i.me{width:22px;height:22px;margin:-11px;border:3px solid var(--ink);z-index:2}
+#say{position:absolute;left:0;right:0;top:21%;text-align:center;font:400 clamp(24px,5.5vw,42px)/1.15 var(--d);color:var(--y);padding:0 16px;-webkit-text-stroke:0;opacity:0}#say.on{animation:pop 1.5s both}@keyframes pop{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.12)}22%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
+#cd{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(110px,26vw,220px)/1 var(--d);color:var(--y)}
+#pads button{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;background:#ffffff55;box-shadow:none;border:3px solid #fff;padding:0;touch-action:none}#pads button.on{background:#ffd23fd0}#pads svg{width:40px;height:40px;display:block;margin:auto}#pl{left:16px}#pr{left:116px}#pb{right:16px;bottom:92px!important;font-size:15px}
+.tools{position:fixed;left:max(16px,env(safe-area-inset-left));top:76px;display:flex;gap:8px}.tools button{min-height:40px;padding:6px 12px;font-size:14px;background:#fffc}
+.card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100% - 24px));max-height:calc(100% - 20px);overflow:auto;background:var(--c);border-radius:20px;padding:22px 24px;box-shadow:0 10px 0 #0003;touch-action:pan-y}
+#start{left:max(12px,4vw);transform:translateY(-50%)}h1,h2{font:400 clamp(38px,7vw,58px)/1 var(--d);margin:0 0 8px;color:var(--r)}h2{font-size:clamp(28px,5vw,38px)}p{margin:8px 0}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+nav{display:flex;gap:4px;background:#14263a14;border-radius:10px;padding:3px;width:max-content;margin-bottom:14px}nav button,.trk button{box-shadow:none;background:none;min-height:40px;padding:6px 12px;font-size:15px}[aria-pressed=true]{background:var(--ink)!important;color:#fff}
+label,.lb{font-weight:800;display:block;margin:12px 0 5px}input{font:800 18px/1.2 inherit;font-family:inherit;width:100%;min-height:48px;border:3px solid var(--ink);border-radius:12px;padding:8px 14px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
+.trk{display:flex;flex-wrap:wrap;gap:6px}.trk button{background:#14263a14}.sm{font-size:14px}
+ol{list-style:none;margin:10px 0;padding:0}li{display:grid;grid-template-columns:30px 18px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;border-radius:9px;font-weight:800}li i{width:16px;height:16px;border-radius:50%}li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}li small{font-weight:500}li.me{background:var(--y)}li b{font-variant-numeric:tabular-nums}
+#wait{top:auto;bottom:20px;transform:translateX(-50%)}#wl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-weight:800}#wl span{background:#14263a14;border-radius:8px;padding:4px 10px}#wl .me{background:var(--y)}
+@media(hover:hover) and (pointer:fine){#pads{display:none}}@media(max-width:700px){#rank{font-size:42px}#kmh{font-size:34px;bottom:20px}#tm{font-size:21px}#start{left:50%;transform:translate(-50%,-50%)}}
+@media(max-height:480px){#start{left:50%;transform:translate(-50%,-50%);width:min(780px,calc(100% - 20px));columns:2;column-gap:26px}#start form{break-inside:avoid}#start nav{margin-bottom:6px}#start .go{padding:10px 16px;font-size:16px}.card{padding:14px 20px}h1{font-size:34px}.tools{top:64px}#pads button{width:70px;height:70px}#pr{left:98px}#pb{bottom:78px!important}}
+@media(prefers-reduced-motion:reduce){#say.on{animation-name:none;opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden><div id="rank"></div><div id="bar"></div><div id="tm"></div><div id="kmh"></div><div id="say" role="status"></div><div id="cd"></div></div>
+<div id="pads" hidden><button id="pl" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M16 3L6 12l10 9z" fill="#14263a"/></svg></button><button id="pr" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M8 3l10 9L8 21z" fill="#14263a"/></svg></button><button id="pb"></button></div>
+<div class="tools" id="tools" hidden><button id="quit"></button><button id="mute"></button></div>
+<section class="card" id="start"></section>
+<section class="card" id="wait" hidden></section>
+<section class="card" id="end" hidden></section>
+<script src="/luge.js?v=fb8ca0f5"></script>
+</body>
+</html>
