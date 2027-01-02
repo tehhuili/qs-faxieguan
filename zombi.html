@@ -36,14 +36,15 @@ label,.lb{font-weight:800;display:block;margin:10px 0 5px}input{font:800 18px/1.
 .trk button small{display:block;font-size:12px;font-weight:500;opacity:.8}.trk button small.yes{font-weight:800;opacity:1;color:#1c7a44}.trk [aria-pressed=true] small.yes{color:#8df0b4}
 body.menu #osm{top:3px;bottom:auto}
 #cam{position:fixed;right:max(8px,env(safe-area-inset-right));top:50%;transform:translateY(-60%);display:flex;flex-direction:column;gap:7px}#cam button{width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:#fffffff0}#cam svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(max-height:480px){#cam{gap:5px;transform:translateY(-56%)}#cam button{width:40px;height:40px}}
+#pk{width:100%;margin-top:8px;background:#ffd23f}@media(max-height:480px){#cam button{width:36px;height:36px}#cam{gap:4px}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="top" hidden><div class="st" id="lv"></div><div class="st" id="mn"></div><div class="st" id="wv"></div><button id="nx"></button><span id="sp1"></span><button id="spd"></button><button id="mute"></button><button id="quit"></button></div>
-<div id="pl"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="cam" hidden><button data-c="+"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-c="-"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-c="r"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></svg></button><button data-c="h"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="shop" hidden></div><div id="pan" hidden></div>
+<div id="pl"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="cam" hidden><button data-c="+"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-c="-"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-c="r"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></svg></button><button data-c="t"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button><button data-c="h"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="shop" hidden></div><div id="pan" hidden></div>
 <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
 <section class="card" id="start"></section><section class="card" id="end" hidden></section>
-<script src="/zombi.js?v=4cc5e10b"></script>
+<script src="/zombi.js?v=88f75320"></script>
 </body>
 </html>
