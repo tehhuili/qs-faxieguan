@@ -20,7 +20,7 @@ button{font:800 15px/1.2 inherit;font-family:inherit;color:var(--ink);background
 #nx{background:var(--y)}#sp1{flex:1}#top button{min-height:42px;padding:6px 12px}
 #pl{position:fixed;left:max(8px,env(safe-area-inset-left));top:60px;display:flex;flex-direction:column;gap:4px;pointer-events:none}#pl span{background:#14263ac9;color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:3px 9px;border-left:6px solid;width:max-content;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #shop{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:6px;max-width:calc(100% - 12px)}
-#shop button{width:106px;padding:4px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:0;border:3px solid transparent;flex:0 1 auto}#shop img{width:58px;height:54px;object-fit:contain;display:block;pointer-events:none}#shop b{font-size:12px;line-height:1.15;text-align:center;overflow-wrap:anywhere}#shop i{font:400 14px/1.2 var(--d);color:#1c7a44;white-space:nowrap;margin-top:auto}#shop .on{border-color:var(--r);background:var(--y)}#shop .no{opacity:.55}#shop .no i{color:#b3202c}
+#shop button{width:106px;padding:4px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:0;border:3px solid transparent;flex:0 1 auto}#shop img{width:58px;height:54px;object-fit:contain;display:block;pointer-events:none}#shop b{font-size:12px;line-height:1.15;text-align:center;overflow-wrap:anywhere}#shop i{font:400 14px/1.2 var(--d);color:#1c7a44;white-space:nowrap;margin-top:auto}#shop .on{border-color:var(--r);background:var(--y)}#shop .no{background:#ddd6c8;color:#5f5a50}#shop .no img{opacity:.5}#shop .no i{color:#a01a28}
 #say{position:fixed;left:0;right:0;top:20%;text-align:center;font:400 clamp(22px,4.6vw,40px)/1.15 var(--d);color:var(--y);text-shadow:0 3px 0 #0009,0 0 12px #0008;padding:0 16px;opacity:0;pointer-events:none}#say.on{animation:pop 2s both}@keyframes pop{0%{opacity:0;transform:scale(.6)}10%{opacity:1;transform:scale(1.1)}18%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
 #tip{position:fixed;left:50%;transform:translateX(-50%);bottom:128px;background:#14263ae6;color:#fff;border-radius:12px;padding:8px 14px;font-weight:800;max-width:calc(100% - 20px);text-align:center;pointer-events:none}
 #pan{position:fixed;background:var(--c);border-radius:14px;padding:10px 12px;box-shadow:0 6px 0 #0004;width:220px}#pan p{margin:2px 0 8px;font-size:13px}#pan .row{margin:0;gap:6px}#pan button{flex:1;min-height:42px;font-size:14px;padding:6px 8px}
@@ -35,14 +35,15 @@ label,.lb{font-weight:800;display:block;margin:10px 0 5px}input{font:800 18px/1.
 @media(prefers-reduced-motion:reduce){#say.on{animation-name:none;opacity:1}}
 .trk button small{display:block;font-size:12px;font-weight:500;opacity:.8}.trk button small.yes{font-weight:800;opacity:1;color:#1c7a44}.trk [aria-pressed=true] small.yes{color:#8df0b4}
 body.menu #osm{top:3px;bottom:auto}
+#cam{position:fixed;right:max(8px,env(safe-area-inset-right));top:50%;transform:translateY(-60%);display:flex;flex-direction:column;gap:7px}#cam button{width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:#fffffff0}#cam svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(max-height:480px){#cam{gap:5px;transform:translateY(-56%)}#cam button{width:40px;height:40px}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="top" hidden><div class="st" id="lv"></div><div class="st" id="mn"></div><div class="st" id="wv"></div><button id="nx"></button><span id="sp1"></span><button id="spd"></button><button id="mute"></button><button id="quit"></button></div>
-<div id="pl"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="shop" hidden></div><div id="pan" hidden></div>
+<div id="pl"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="cam" hidden><button data-c="+"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-c="-"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-c="r"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></svg></button><button data-c="h"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="shop" hidden></div><div id="pan" hidden></div>
 <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
 <section class="card" id="start"></section><section class="card" id="end" hidden></section>
-<script src="/zombi.js?v=f3443f94"></script>
+<script src="/zombi.js?v=4cc5e10b"></script>
 </body>
 </html>
