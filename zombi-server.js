@@ -2,7 +2,7 @@
 // Co-op tower defence: the server only orders and relays button presses by tick; every phone runs the same rules. Chat is in the lobby only.
 const { WebSocketServer } = require('ws');
 module.exports = function zombi({ cleanName, takeIp, BLOCK }) {
-  const MAX = 4, CONN_MAX = 300, TICK = 50, LIFE = 45 * 60000, LOG_MAX = 20000;
+  const MAX = 4, CONN_MAX = 300, TICK = 50, LIFE = 90 * 60000, LOG_MAX = 20000;
   const wss = new WebSocketServer({ noServer: true, maxPayload: 640 }), rooms = [], all = new Set(); let id = 1, dirty = true;
   const raw = (p, s) => { if (p.ws.readyState === 1 && p.ws.bufferedAmount < 1e6) p.ws.send(s); }, send = (p, m) => raw(p, JSON.stringify(m));
   const chat = require('./chat-server')({ BLOCK, cleanName, all, busy: p => !!p.r, raw });
@@ -30,7 +30,7 @@ module.exports = function zombi({ cleanName, takeIp, BLOCK }) {
       else if (m.t === 'say') chat.say(p, m, true);
       else if (m.t === 'sp' && p.r && int(m.v, 1, 3)) { p.v = m.v; vote(p.r); }
       else if (m.t === 'c' && p.r && ok(m.c)) put(p.r, p.id, m.c);
-      else if (m.t === 'w' && p.r && int(m.w, 0, 20)) {
+      else if (m.t === 'w' && p.r && int(m.w, 0, 40)) {
         p.w = m.w; if (m.over === 1) p.over = true; const a = [...p.r.p].map(q => q.w || 0).sort((a, b) => a - b); p.r.w = a[a.length >> 1];
         if ([...p.r.p].filter(q => q.over).length * 2 >= p.r.p.size) p.r.done = true;
       }

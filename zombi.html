@@ -58,6 +58,7 @@ body:not(.menu) #pl{top:var(--tb,60px)}@media(max-width:620px){body:not(.menu) #
 .crt{background:#fff;border:3px solid var(--y);border-radius:14px;padding:2px 12px 8px;margin:10px 0}.crt .it{border:0;padding:6px 0 2px}.crt ul{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;list-style:none;margin:2px 0 6px;padding:0;font-size:13px}.crt .od{font-size:13px;font-weight:800;margin:4px 0 0}.crt .sm{margin:0}
 .opn{position:relative;height:230px;display:grid;place-items:center}.opn img{width:216px;height:201px;object-fit:contain;position:relative}.opn strong{font:400 52px/1 var(--d);color:#1c7a44}.opn i{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:2px;animation:brst .8s cubic-bezier(.1,.7,.3,1) both}.got img,.got strong{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}.shake img{animation:shk .22s linear infinite}.res{font:400 24px/1.2 var(--d);text-align:center;margin:4px 0}.rd{text-align:center;margin:4px 0}.opn~.wal{text-align:center}.opn~.row{justify-content:center}
 @keyframes shk{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-7px)}}@keyframes pop{from{transform:scale(.2)}}@keyframes brst{from{transform:rotate(var(--a)) translateX(10px)}to{transform:rotate(var(--a)) translateX(var(--r)) scale(.5);opacity:0}}
+.lvl button small{display:block}
 </style>
 </head>
 <body>
@@ -66,6 +67,6 @@ body:not(.menu) #pl{top:var(--tb,60px)}@media(max-width:620px){body:not(.menu) #
 <div id="pl"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="cam" hidden><button data-c="+"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-c="-"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-c="r"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></svg></button><button data-c="t"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button><button data-c="h"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button><button data-c="f" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="shop" hidden></div><div id="pan" hidden></div><div id="fsb" hidden></div>
 <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
 <section class="card" id="start"></section><section class="card" id="end" hidden></section><section class="card" id="store" hidden></section>
-<script src="/zombi.js?v=5373392f"></script>
+<script src="/zombi.js?v=39a40668"></script>
 </body>
 </html>
