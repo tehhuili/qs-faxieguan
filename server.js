@@ -102,8 +102,8 @@ setInterval(() => { for (const p of people.values()) { if (!p.alive) { p.ws.term
 // 两个游戏各有自己的连线口
 const takeIp = req => { const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim(); if ((ips.get(ip) || 0) >= IP_MAX) return null; ips.set(ip, (ips.get(ip) || 0) + 1); return () => { const c = ips.get(ip) - 1; c > 0 ? ips.set(ip, c) : ips.delete(ip); }; };
 const siap = require('./siap-server')({ cleanName, takeIp });
-const luge = require('./luge-server')({ cleanName, takeIp });
-const zombi = require('./zombi-server')({ cleanName, takeIp });
+const luge = require('./luge-server')({ cleanName, takeIp, BLOCK });
+const zombi = require('./zombi-server')({ cleanName, takeIp, BLOCK });
 server.on('upgrade', (req, socket, head) => {
   const w = { '/ws': wss, '/siap-ws': siap, '/luge-ws': luge, '/zombi-ws': zombi }[req.url.split('?')[0]];
   if (!w) return socket.destroy();

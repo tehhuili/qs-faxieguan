@@ -1,29 +1,32 @@
-// Zombi, Boss! 联机塔防：服务器只排队和转发"第几拍谁按了什么"，每台手机自己算。不能聊天。
-// Co-op tower defence: the server only orders and relays button presses by tick; every phone runs the same rules. No chat.
+// Zombi, Boss! 联机塔防：服务器只排队和转发"第几拍谁按了什么"，每台手机自己算。大厅可以聊天，游戏里不行。
+// Co-op tower defence: the server only orders and relays button presses by tick; every phone runs the same rules. Chat is in the lobby only.
 const { WebSocketServer } = require('ws');
-module.exports = function zombi({ cleanName, takeIp }) {
+module.exports = function zombi({ cleanName, takeIp, BLOCK }) {
   const MAX = 4, CONN_MAX = 300, TICK = 50, LIFE = 45 * 60000, LOG_MAX = 20000;
-  const wss = new WebSocketServer({ noServer: true, maxPayload: 128 }), rooms = [], all = new Set(); let id = 1, next = 0;
+  const wss = new WebSocketServer({ noServer: true, maxPayload: 640 }), rooms = [], all = new Set(); let id = 1, dirty = true;
   const raw = (p, s) => { if (p.ws.readyState === 1 && p.ws.bufferedAmount < 1e6) p.ws.send(s); }, send = (p, m) => raw(p, JSON.stringify(m));
+  const chat = require('./chat-server')({ BLOCK, cleanName, all, busy: p => !!p.r, raw });
   const now = r => Math.floor((Date.now() - r.t0) / TICK);
   const put = (r, pid, c) => { if (r.log.length < LOG_MAX) r.new.push([pid, c]); };
-  const leave = p => { const r = p.r; if (!r) return; p.r = null; r.p.delete(p); put(r, p.id, ['l']); if (!r.p.size) rooms.splice(rooms.indexOf(r), 1); };
+  const leave = p => { const r = p.r; if (!r) return; dirty = true; p.r = null; r.p.delete(p); put(r, p.id, ['l']); if (!r.p.size) rooms.splice(rooms.indexOf(r), 1); };
   const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
   const ok = c => Array.isArray(c) && (c[0] === 'b' && c.length === 4 && int(c[1], 0, 4) && int(c[2], 0, 15) && int(c[3], 0, 11) || (c[0] === 'u' || c[0] === 's' || c[0] === 'h') && c.length === 2 && int(c[1], 1, 1e6) || c[0] === 'n' && c.length === 1);
   wss.on('connection', (ws, req) => {
     const free = all.size < CONN_MAX && takeIp(req); if (!free) return ws.close(1013, 'full');
-    const p = { ws, id: id++, n: '', r: null, msgs: 0, alive: true }; all.add(p);
-    ws.on('pong', () => p.alive = true); ws.on('error', () => {}); ws.on('close', () => { leave(p); all.delete(p); free(); });
+    const p = { ws, id: id++, n: '', r: null, msgs: 0, alive: true }; all.add(p); dirty = true; chat.hello(p);
+    ws.on('pong', () => p.alive = true); ws.on('error', () => {}); ws.on('close', () => { leave(p); all.delete(p); dirty = true; free(); });
     ws.on('message', d => {
       if (++p.msgs > 25) return ws.close(1008, 'slow down');
       let m; try { m = JSON.parse(d); } catch { return; } if (!m || typeof m !== 'object') return;
       if (m.t === 'in') {
         p.n = cleanName(m.n); leave(p); p.over = false; p.w = 0;
-        let r = rooms.find(r => r.p.size < MAX && !r.done && r.w < 9);
-        if (!r) rooms.push(r = { p: new Set(), t0: Date.now(), seed: 1 + Math.floor(Math.random() * 1e9), map: next++ % 3, log: [], new: [], sent: 0, w: 0, done: false });
+        const map = int(m.map, 0, 2) ? m.map : 0; dirty = true;
+        let r = rooms.find(r => r.map === map && r.p.size < MAX && !r.done && r.w < 9);
+        if (!r) rooms.push(r = { p: new Set(), t0: Date.now(), seed: 1 + Math.floor(Math.random() * 1e9), map, log: [], new: [], sent: 0, w: 0, done: false });
         // 中途加入：把之前按过的全部给他，他的手机会快速重播到现在
         send(p, { t: 'start', id: p.id, n: p.n, seed: r.seed, map: r.map, log: r.log, tick: r.sent }); r.p.add(p); p.r = r; put(r, p.id, ['j', p.n]);
       } else if (m.t === 'out') leave(p);
+      else if (m.t === 'say') chat.say(p, m, true);
       else if (m.t === 'c' && p.r && ok(m.c)) put(p.r, p.id, m.c);
       else if (m.t === 'w' && p.r && int(m.w, 0, 15)) {
         p.w = m.w; if (m.over === 1) p.over = true; const a = [...p.r.p].map(q => q.w || 0).sort((a, b) => a - b); p.r.w = a[a.length >> 1];
@@ -38,7 +41,12 @@ module.exports = function zombi({ cleanName, takeIp }) {
       const s = JSON.stringify(c.length ? { t: 'k', k, c } : { t: 'k', k }); r.sent = k; for (const p of r.p) raw(p, s);
     }
   }, 100);
-  setInterval(() => { for (const p of all) p.msgs = 0; }, 1000);
+  let was = '';   // 每个地区：几个人、几个房间
+  setInterval(() => {
+    for (const p of all) p.msgs = 0; if (!dirty) return; dirty = false;
+    const q = [[0, 0], [0, 0], [0, 0]]; let r = 0; for (const a of rooms) { q[a.map][0] += a.p.size; q[a.map][1]++; r += a.p.size; }
+    const s = JSON.stringify({ t: 'on', n: all.size, r, q }); if (s !== was) was = s; for (const p of all) raw(p, s);
+  }, 1000);
   setInterval(() => { for (const p of all) { if (!p.alive) { p.ws.terminate(); continue; } p.alive = false; p.ws.ping(); } }, 25000);
   return wss;
 };
