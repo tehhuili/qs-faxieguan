@@ -41,14 +41,15 @@ body.menu #osm{top:3px;bottom:auto}
 .it{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:2px solid #14263a1f}.it img{width:70px;height:65px;object-fit:contain}.it p{margin:2px 0 0;font-size:13px;line-height:1.3}.it button{background:var(--g);color:#fff;min-width:94px}.it button:disabled{background:#ddd6c8;color:#4f4a40;opacity:1;box-shadow:none}.it small{display:block;font-size:11.5px;font-weight:500}.co .ln{clear:both}.ln button{white-space:nowrap}#sn{font-weight:800;color:#b3202c;margin:0}@media(max-width:620px){.it{grid-template-columns:58px minmax(0,1fr) 86px;gap:8px}.it img{width:58px;height:54px}.it button,.own{min-width:0;padding:8px 4px}}.own{font-weight:800;color:#1c7a44;min-width:94px;text-align:center}
 #say{z-index:9}#shop.many{left:6px;right:6px;transform:none;overflow-x:auto;touch-action:pan-x;justify-content:safe center;padding-bottom:5px;max-width:none}#shop.many button{flex:0 0 auto}@media(max-width:620px){#shop.many button{width:68px}#shop.many{justify-content:flex-start;right:0;padding-right:8px}}@media(min-width:621px) and (max-width:1060px){#shop.many button{width:84px}}
 #shop .lock{background:#2f3b52;color:#fff}#shop .lock img{filter:brightness(.75)}#shop .lock i{color:#ffd23f;display:flex;align-items:center;gap:4px}#shop .lock svg{width:11px;height:13px}
+#spd{display:flex;background:#fff;border-radius:12px;box-shadow:0 4px 0 #0004;padding:3px;gap:2px}#top #spd button{box-shadow:none;background:none;min-height:36px;min-width:38px;padding:4px 6px;font-size:15px;border-radius:9px}#top #spd [aria-pressed=true]{background:var(--r)!important}#spd .mine{outline:3px solid var(--y);outline-offset:-3px}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="top" hidden><div class="st" id="lv"></div><div class="st" id="mn"></div><div class="st" id="wv"></div><button id="nx"></button><span id="sp1"></span><button id="spd"></button><button id="mute"></button><button id="quit"></button></div>
+<div id="top" hidden><div class="st" id="lv"></div><div class="st" id="mn"></div><div class="st" id="wv"></div><button id="nx"></button><span id="sp1"></span><div id="spd" role="group"><button data-v="1">x1</button><button data-v="2">x2</button><button data-v="3">x3</button></div><button id="mute"></button><button id="quit"></button></div>
 <div id="pl"></div><div id="say" role="status"></div><div id="tip" hidden></div><div id="cam" hidden><button data-c="+"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-c="-"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-c="r"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></svg></button><button data-c="t"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button><button data-c="h"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="shop" hidden></div><div id="pan" hidden></div>
 <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
 <section class="card" id="start"></section><section class="card" id="end" hidden></section><section class="card" id="store" hidden></section>
-<script src="/zombi.js?v=121630be"></script>
+<script src="/zombi.js?v=88bfc3c0"></script>
 </body>
 </html>
