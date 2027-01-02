@@ -10,7 +10,7 @@ module.exports = function zombi({ cleanName, takeIp, BLOCK }) {
   const put = (r, pid, c) => { if (r.log.length < LOG_MAX) r.new.push([pid, c]); };
   const leave = p => { const r = p.r; if (!r) return; dirty = true; p.r = null; r.p.delete(p); put(r, p.id, ['l']); if (!r.p.size) rooms.splice(rooms.indexOf(r), 1); };
   const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
-  const ok = c => Array.isArray(c) && (c[0] === 'b' && c.length === 4 && int(c[1], 0, 4) && int(c[2], 0, 15) && int(c[3], 0, 11) || (c[0] === 'u' || c[0] === 's' || c[0] === 'h') && c.length === 2 && int(c[1], 1, 1e6) || c[0] === 'n' && c.length === 1);
+  const ok = c => Array.isArray(c) && (c[0] === 'b' && c.length === 4 && int(c[1], 0, 8) && int(c[2], 0, 15) && int(c[3], 0, 11) || (c[0] === 'u' || c[0] === 's' || c[0] === 'h') && c.length === 2 && int(c[1], 1, 1e6) || c[0] === 'n' && c.length === 1);
   wss.on('connection', (ws, req) => {
     const free = all.size < CONN_MAX && takeIp(req); if (!free) return ws.close(1013, 'full');
     const p = { ws, id: id++, n: '', r: null, msgs: 0, alive: true }; all.add(p); dirty = true; chat.hello(p);
