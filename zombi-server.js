@@ -21,16 +21,16 @@ module.exports = function zombi({ cleanName, takeIp, BLOCK }) {
       let m; try { m = JSON.parse(d); } catch { return; } if (!m || typeof m !== 'object') return;
       if (m.t === 'in') {
         p.n = cleanName(m.n); leave(p); p.over = false; p.w = 0;
-        const map = int(m.map, 0, 2) ? m.map : 0; dirty = true;
-        let r = rooms.find(r => r.map === map && r.p.size < MAX && !r.done && r.w < 9);
-        if (!r) rooms.push(r = { p: new Set(), t0: Date.now(), seed: 1 + Math.floor(Math.random() * 1e9), map, log: [], new: [], sent: 0, sp: 1, ac: 0, at: Date.now(), w: 0, done: false });
+        const map = int(m.map, 0, 2) ? m.map : 0, df = int(m.df, 0, 2) ? m.df : 1; dirty = true;
+        let r = rooms.find(r => r.map === map && r.df === df && r.p.size < MAX && !r.done && r.w < 12);
+        if (!r) rooms.push(r = { p: new Set(), t0: Date.now(), seed: 1 + Math.floor(Math.random() * 1e9), map, df, log: [], new: [], sent: 0, sp: 1, ac: 0, at: Date.now(), w: 0, done: false });
         // 中途加入：把之前按过的全部给他，他的手机会快速重播到现在
-        send(p, { t: 'start', id: p.id, n: p.n, seed: r.seed, map: r.map, log: r.log, tick: r.sent }); r.p.add(p); p.r = r; p.v = r.sp; vote(r); put(r, p.id, ['j', p.n]);
+        send(p, { t: 'start', id: p.id, n: p.n, seed: r.seed, map: r.map, df: r.df, log: r.log, tick: r.sent }); r.p.add(p); p.r = r; p.v = r.sp; vote(r); put(r, p.id, ['j', p.n]);
       } else if (m.t === 'out') leave(p);
       else if (m.t === 'say') chat.say(p, m, true);
       else if (m.t === 'sp' && p.r && int(m.v, 1, 3)) { p.v = m.v; vote(p.r); }
       else if (m.t === 'c' && p.r && ok(m.c)) put(p.r, p.id, m.c);
-      else if (m.t === 'w' && p.r && int(m.w, 0, 15)) {
+      else if (m.t === 'w' && p.r && int(m.w, 0, 20)) {
         p.w = m.w; if (m.over === 1) p.over = true; const a = [...p.r.p].map(q => q.w || 0).sort((a, b) => a - b); p.r.w = a[a.length >> 1];
         if ([...p.r.p].filter(q => q.over).length * 2 >= p.r.p.size) p.r.done = true;
       }
@@ -46,8 +46,8 @@ module.exports = function zombi({ cleanName, takeIp, BLOCK }) {
   let was = '';   // 每个地区：几个人、几个房间
   setInterval(() => {
     for (const p of all) p.msgs = 0; if (!dirty) return; dirty = false;
-    const q = [[0, 0], [0, 0], [0, 0]]; let r = 0; for (const a of rooms) { q[a.map][0] += a.p.size; q[a.map][1]++; r += a.p.size; }
-    const s = JSON.stringify({ t: 'on', n: all.size, r, q }); if (s !== was) was = s; for (const p of all) raw(p, s);
+    const q = [[0, 0], [0, 0], [0, 0]], l = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; let r = 0; for (const a of rooms) { q[a.map][0] += a.p.size; q[a.map][1]++; l[a.map][a.df] += a.p.size; r += a.p.size; }
+    const s = JSON.stringify({ t: 'on', n: all.size, r, q, l }); if (s !== was) was = s; for (const p of all) raw(p, s);
   }, 1000);
   setInterval(() => { for (const p of all) { if (!p.alive) { p.ws.terminate(); continue; } p.alive = false; p.ws.ping(); } }, 25000);
   return wss;

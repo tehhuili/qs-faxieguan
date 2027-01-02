@@ -1,0 +1,1 @@
+{"name": "Zombi, Boss!", "short_name": "Zombi, Boss!", "start_url": "/zombi", "scope": "/", "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "background_color": "#2f6b46", "theme_color": "#2f6b46", "icons": [{"src": "/zombi-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/zombi-512.png", "sizes": "512x512", "type": "image/png"}]}

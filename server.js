@@ -14,6 +14,7 @@ const PAGES = { '/': zh, '/index.html': zh, '/en': en, '/en/': en, '/ms': ms, '/
 const ASSET = {};
 for (const f of ['luge.js', 'zombi.js']) { const b = fs.readFileSync(path.join(__dirname, f)); ASSET['/' + f] = { b, z: require('zlib').gzipSync(b, { level: 9 }), type: 'text/javascript; charset=utf-8' }; }
 for (const f of ['zmap0.jpg', 'zmap1.jpg', 'zmap2.jpg']) ASSET['/' + f] = { b: fs.readFileSync(path.join(__dirname, f)), type: 'image/jpeg' };
+for (const f of ['zombi-180.png', 'zombi-192.png', 'zombi-512.png', 'zombi.webmanifest']) ASSET['/' + f] = { b: fs.readFileSync(path.join(__dirname, f)), type: f.endsWith('png') ? 'image/png' : 'application/manifest+json' };
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
