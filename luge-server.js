@@ -6,7 +6,7 @@ module.exports = function luge({ cleanName, takeIp, BLOCK }) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 640 }), heats = [], all = new Set(), best = [0, 1, 2].map(() => [null, null, null]), VMAX = [36, 46, 57];
   // 每人一票选速度，票多的赢，平手选快的
   const speed = h => { const v = [0, 0, 0]; for (const p of h.p) v[p.sp]++; let b = 0; for (let i = 1; i < 3; i++) if (v[i] >= v[b]) b = i; return b; }, pickSp = v => v === 0 || v === 2 ? v : 1;
-  let id = 1, next = 0, dirty = true;
+  let id = 1, dirty = true;
   const raw = (p, s) => { if (p.ws.readyState === 1 && p.ws.bufferedAmount < 65536) p.ws.send(s); };
   const send = (p, m) => raw(p, JSON.stringify(m)), cast = (h, m) => { const t = JSON.stringify(m); for (const p of h.p) raw(p, t); };
   const leave = p => { const h = p.h; if (!h) return; p.h = null; h.p.delete(p); if (!h.p.size) heats.splice(heats.indexOf(h), 1); };
@@ -22,8 +22,9 @@ module.exports = function luge({ cleanName, takeIp, BLOCK }) {
       let m; try { m = JSON.parse(d); } catch { return; } if (!m || typeof m !== 'object') return;
       if (m.t === 'in') {
         p.n = cleanName(m.n); p.sp = pickSp(m.sp); leave(p);
-        let h = heats.find(h => !h.go && h.p.size < MAX && h.at - Date.now() > 800);
-        if (!h) heats.push(h = { tr: next++ % 3, at: Date.now() + WAIT, go: 0, seed: 1 + Math.floor(Math.random() * 1e6), p: new Set() });
+        const tr = m.tr === 1 || m.tr === 2 ? m.tr : 0;   // 大家自己选山坡
+        let h = heats.find(h => h.tr === tr && !h.go && h.p.size < MAX && h.at - Date.now() > 800);
+        if (!h) heats.push(h = { tr, at: Date.now() + WAIT, go: 0, seed: 1 + Math.floor(Math.random() * 1e6), p: new Set() });
         p.s = p.x = p.v = p.y = p.f = 0; h.p.add(p); p.h = h; send(p, { t: 'me', id: p.id, n: p.n }); lobby(h);
       } else if (m.t === 'c') chat.say(p, m, !p.h);
       else if (m.t === 'sp') { if (p.h && !p.h.go) { p.sp = pickSp(m.sp); lobby(p.h); } }
@@ -45,7 +46,7 @@ module.exports = function luge({ cleanName, takeIp, BLOCK }) {
     }
   }, 120);
   let was = '';
-  setInterval(() => { for (const p of all) p.msgs = 0; let r = 0; for (const p of all) if (riding(p)) r++; const s = JSON.stringify({ t: 'on', n: all.size, r }); if (dirty || s !== was) { dirty = false; was = s; for (const p of all) raw(p, s); } }, 1000);
+  setInterval(() => { for (const p of all) p.msgs = 0; let r = 0; for (const p of all) if (riding(p)) r++; const q = [[0, 0], [0, 0], [0, 0]]; for (const h of heats) for (const p of h.p) if (!h.go) q[h.tr][0]++; else if (!p.f) q[h.tr][1]++; const s = JSON.stringify({ t: 'on', n: all.size, r, q }); if (dirty || s !== was) { dirty = false; was = s; for (const p of all) raw(p, s); } }, 1000);
   setInterval(() => { for (const p of all) { if (!p.alive) { p.ws.terminate(); continue; } p.alive = false; p.ws.ping(); } }, 25000);
   return wss;
 };
